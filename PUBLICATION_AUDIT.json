@@ -1,0 +1,9 @@
+{
+  "scope": "static Next export and reviewed portfolio PDF only",
+  "backend_source": false,
+  "git_history_copied": false,
+  "source_maps": false,
+  "secret_pattern_scan": "passed",
+  "mode": "preconfigured synthetic demo, not live AI",
+  "deployment": "private source build, public static artifact deployment; no cross-repo token"
+}
