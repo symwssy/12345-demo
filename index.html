@@ -30,10 +30,10 @@
           <a href="workbench-preview.png"><img src="workbench-preview.png" alt="原产品坐席工作台截图，左侧录入诉求，右侧核对工单草稿"></a>
         </figure>
       </div>
-      <div class="metrics" aria-label="本地离线评测">
-        <div><strong data-metric="n">25</strong><span>留出集样本</span></div>
-        <div><strong data-metric="recall">100%</strong><span>BM25 文档召回率</span></div>
-        <div><strong data-metric="latency">2.20 ms</strong><span>BM25 检索 P95</span></div>
+      <div class="metrics" aria-label="已审计数据与本地离线评测">
+        <div><strong data-metric="documents">—</strong><span>可入库文档</span></div>
+        <div><strong data-metric="chunks">—</strong><span>检索片段</span></div>
+        <div><strong data-metric="recall">—</strong><span>全量回归 Recall@5</span></div>
         <a href="#evaluation">查看评测口径 →</a>
       </div>
       <section class="block"><h2>坐席的三项 AI 辅助能力</h2>
@@ -69,17 +69,28 @@
       <p><a href="#playground">返回体验中心 →</a></p>
     </section>
     <section id="evaluation" class="page" hidden>
-      <p class="eyebrow">RAG EVALUATION</p><h1>检索质量与代价</h1>
-      <p class="lead">原项目 Stage 2 本地离线检索结果。按数据切分对照策略的文档召回、无关切片和延时。</p>
-      <div class="filters"><label for="split">数据切分</label><select id="split"><option value="holdout">留出集</option><option value="dev">开发集</option><option value="train">训练集</option></select><a href="retrieval-results.json">评测汇总 JSON ↗</a></div>
-      <div class="table-scroll"><table><caption id="eval-caption"></caption><thead><tr><th scope="col">检索策略</th><th scope="col">文档召回率</th><th scope="col">MRR</th><th scope="col">平均无关切片</th><th scope="col">P95</th></tr></thead><tbody id="eval-rows"></tbody></table></div>
-      <div class="block"><h2>如何用它做决策</h2><p>在 25 条留出样本上，BM25 和规则拆分都达到 100% 文档召回。规则拆分将平均无关切片由 1.16 降到 0.88，检索 P95 从 2.20 ms 增至 6.69 ms。可以优先评估在复合诉求触发拆分的价值。</p><p class="muted">文档召回衡量标注证据覆盖，MRR 衡量首个相关结果的排序。耗时为本地检索阶段；答复正确率、端到端耗时和真实热线业务成效尚无本站可报告数据。</p></div>
+      <p class="eyebrow">RAG EVALUATION</p><h1>数据资产与三级评测</h1>
+      <p class="lead">从可入库文档、索引覆盖到逐题实验，公开本地测量的样本数、标签来源和适用范围。</p>
+      <p class="actions"><a href="evaluation_manifest.json">查看已验证的评测清单 ↗</a></p>
+      <div class="block"><h2>数据资产审计</h2><dl id="audit-results"></dl></div>
+      <div class="block"><h2>L1 全量检索回归</h2><p id="l1-scope"></p>
+        <div class="table-scroll"><table><caption>BM25 文档排名 · 单文件标签</caption><thead><tr><th scope="col">K</th><th scope="col">Recall@K</th><th scope="col">NDCG@K</th></tr></thead><tbody id="l1-rows"></tbody></table></div>
+        <p id="l1-latency"></p>
+      </div>
+      <div class="block"><h2>L2 分层综合业务候选集</h2><p id="l2-scope"></p>
+        <div class="filters"><label for="split">数据切分</label><select id="split"><option value="test">冻结测试集</option><option value="validation">验证集</option><option value="dev">开发集</option></select></div>
+        <div class="table-scroll"><table><caption id="eval-caption"></caption><thead><tr><th scope="col">版本</th><th scope="col">Recall@5</th><th scope="col">MRR@5</th><th scope="col">NDCG@5</th><th scope="col">答案词证据覆盖</th><th scope="col">风险场景拦截</th><th scope="col">P95</th></tr></thead><tbody id="eval-rows"></tbody></table></div>
+        <p id="l2-decision"></p>
+      </div>
+      <div class="block"><h2>L3 原有人工编写题</h2><dl id="l3-results"></dl></div>
+      <div class="block"><h2>Bad Case 分析</h2><ul id="bad-cases"></ul></div>
+      <div class="block"><h2>方法与局限</h2><ul id="evaluation-limits"></ul><h3>历史指标复核</h3><ul id="historical-claims"></ul></div>
     </section>
     <section id="lab" class="page" hidden>
       <p class="eyebrow">SKILL LAB</p><h1>从漏检反馈到受控发布</h1>
-      <p class="lead">中文遗漏词实验以“长期吃药”这类口语描述为例，通过补充检索词“慢特病”回放证据命中。</p>
+      <p class="lead">从开发集检索失败出发，查看两轮后端策略回放、对照结果及回滚验证。</p>
       <div class="lab-grid">
-        <section class="panel"><h2>离线实验回放</h2><label for="skill-mode">检索策略</label><select id="skill-mode"><option value="baseline">BM25 基线</option><option value="enabled">启用 Skill</option><option value="disabled">停用后</option></select><div id="skill-results" aria-live="polite"></div><p class="muted">训练集漏检样本回放中，证据命中从 0/2 到 2/2。留出集两条正例和一条负例，三种模式表现相同。样本使用构造诉求和本地政策快照。</p><a href="skill-results.json">查看实验记录 ↗</a></section>
+        <section class="panel"><h2>后端离线实验</h2><label for="skill-mode">失败样本</label><select id="skill-mode"></select><div id="skill-results" aria-live="polite"></div><p class="muted">后端审批、执行与回滚使用进程内存储和模拟管理员。右侧可独立体验界面流程。</p><a href="evaluation_manifest.json">查看已验证的评测清单 ↗</a></section>
         <section class="panel"><h2>人工治理模拟</h2><p>对候选 Skill 逐步审批、发布和回滚，操作仅记录在此页面。</p><p id="skill-state" role="status">状态：待审批</p><div id="skill-controls" class="choices"><button data-action="0">审批</button><button data-action="1" disabled>发布</button><button data-action="2" disabled>回滚</button><button data-action="3">重置</button></div><ol id="skill-events"></ol></section>
       </div>
     </section>
