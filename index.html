@@ -69,6 +69,21 @@
       <p><a href="#playground">返回体验中心 →</a></p>
     </section>
     <section id="evaluation" class="page" hidden>
+      <p class="eyebrow">PRODUCT EVALUATION</p>
+      <h1>多维评测与质量治理</h1>
+      <p class="lead">围绕工单处理质量、政策依据与协同风险设计评测，关注系统能否提供可核验、可修改、可追踪的辅助建议。</p>
+      <div class="columns">
+        <article><h2>政策检索与引用</h2><p>检查是否找到相关依据、引用能否回溯原文，以及政策的地区、版本与有效期是否适用。</p></article>
+        <article><h2>诉求理解与部门路由</h2><p>分别观察单意图、复合诉求和职责交叉场景；信息不足时提示补充，歧义场景交由人工复核。</p></article>
+        <article><h2>答复质量与安全边界</h2><p>区分证据召回与答案正确性；关注无依据回答、过度承诺和越权输入，不将不同任务合并成一个准确率。</p></article>
+      </div>
+      <div class="columns">
+        <article><h2>对照实验与失败分析</h2><p>比较关键词检索、混合召回、文档多样性和查询拆分。保留无变化与退化案例，用于判断收益、噪声和额外开销。</p></article>
+        <article><h2>反馈与策略验证</h2><p>从失败案例归因到候选策略，经过离线回放与审批，再验证作用范围及回滚行为。模拟审核与真实运行记录分别标注。</p></article>
+        <article><h2>演示范围</h2><p>公开页面展示产品设计与静态交互；合成诉求、辅助标注和离线结果不等同于真实政务运营效果。此页不展示量化成绩或生产服务承诺。</p></article>
+      </div>
+      <p class="actions"><a class="primary" href="#playground">体验工单辅助流程 →</a><a href="#portfolio">查看作品集 →</a></p>
+      <div hidden inert aria-hidden="true" id="evaluation-archived-bindings">
       <p class="eyebrow">RAG EVALUATION</p><h1>多维评测与质量治理</h1><p>围绕政策引用、部门路由、辅助答复、安全边界与响应体验分层验证。本站侧重展示产品设计与操作流程，不展示不同实验口径的量化结果。</p>
       <p class="lead">从可入库文档、索引覆盖到逐题实验，公开本地测量的样本数、标签来源和适用范围。</p>
       <p class="actions"><a href="evaluation_manifest.json">查看已验证的评测清单 ↗</a></p>
@@ -85,6 +100,7 @@
       <div class="block"><h2>L3 原有人工编写题</h2><dl id="l3-results"></dl></div>
       <div class="block"><h2>Bad Case 分析</h2><ul id="bad-cases"></ul></div>
       <div class="block"><h2>方法与局限</h2><ul id="evaluation-limits"></ul><h3>历史指标复核</h3><ul id="historical-claims"></ul></div>
+    </div>
     </section>
     <section id="lab" class="page" hidden>
       <p class="eyebrow">SKILL LAB</p><h1>从漏检反馈到受控发布</h1>
