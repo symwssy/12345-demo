@@ -1,0 +1,1195 @@
+{
+  "schema_version": 2,
+  "provenance": {
+    "git_commit": "043452b371eded98a14d47b4ca47357a9b5f87fe",
+    "run_at": "2026-12-08T09:02:52.798735+00:00",
+    "working_tree": "dirty; file and input hashes captured separately",
+    "l1_runtime": {
+      "python": "3.14.0",
+      "os": "Windows",
+      "jieba": "0.42.1",
+      "model": null
+    },
+    "model_api_calls": 0,
+    "artifact_sha256": {
+      "l1_rows.jsonl.gz": "44c9dd902a71fcdb91de0002d32833eba0e7e47bb8b947cfb59a58ae8c1f5c69",
+      "l2_version_rows.jsonl.gz": "e3167cfa21e558b3e38703ce93c46b9e0cb4a078c4c902260329a205d8eefc1d",
+      "l3_offline_outputs.json": "9b7d4c5c115f37210279a755a5a780d1f5bda2265bdf8748f6aaacb6023aa4d1",
+      "document_inventory.json": "2f8f78ca7ecc31d0e0e71adc57f5a1ba1ef89e5c75948f98b60977fefd4f9e12",
+      "external_probes.json": "d401e064b8497186dcdf1dd11e556ad22f55661e6b0b356e461a7e64a6ff4fcc",
+      "chunk_integrity.json": "d9e8cbf37ddbf6ea82cd52bdc47367023b7569ff2ab92d4498bb02ad2047b1e5",
+      "l2_strategy_freeze.json": "f00533cc0b93e1e7efcd51be3bd44cab2f33042433c258bdbb8600ee6df0e2ef"
+    }
+  },
+  "assets": {
+    "eligible_documents": 2508,
+    "generated_chunks": 28065,
+    "base_questions": 7460,
+    "manual_questions": 18,
+    "derived_questions": 7442,
+    "unsupported_files": [
+      "department_files/城市管理局/芜湖市城市管理条例.doc"
+    ],
+    "parse_failures": [],
+    "duplicate_file_excess": 0,
+    "duplicate_normalized_text_excess": 0,
+    "duplicate_chunk_excess": 19300,
+    "chunk_lengths": {
+      "300_to_600": 4584,
+      "over_600": 276,
+      "under_300": 23205
+    },
+    "chunks_without_terminal_punctuation": 14253,
+    "source_catalog_records": 2500,
+    "source_catalog_resolves": 2500,
+    "valid_https_url_shape": 2500,
+    "source_hosts": {
+      "wh.ahzwfw.gov.cn": 2500
+    },
+    "live_source_validity": null,
+    "catalog_with_explicit_expiry": 0,
+    "question_defects": {
+      "title_verbatim": 7442,
+      "duplicate_question": 192,
+      "expected_term_verbatim_in_query": 59
+    },
+    "unique_normalized_questions": 7346,
+    "duplicate_question_excess": 96,
+    "queries_with_conflicting_file_labels": 96,
+    "question_types": {
+      "condition": 2500,
+      "materials": 2442,
+      "deadline": 2500
+    },
+    "database": {
+      "configured_storage_mode": "mongo",
+      "configured_vector_backend": "memory",
+      "active_documents": null,
+      "eligible_active_chunks": null,
+      "vector_entities": null,
+      "status": "ServerSelectionTimeoutError"
+    },
+    "freshness_metadata": {
+      "registered": 10,
+      "explicit_effective": 6,
+      "explicit_expiry": 0,
+      "status_distribution": {
+        "active": 10
+      }
+    },
+    "link_probe": {
+      "method": "HEAD only; curated register plus every 250th bulk guide; no content collected",
+      "checked": 20,
+      "status_distribution": {
+        "550": 7,
+        "200": 13
+      }
+    },
+    "integrity_sample": {
+      "sample_documents": 33,
+      "checks": {
+        "equal": 33,
+        "possible_table_fragmentation": 0,
+        "possible_within_section_hard_splits": 15
+      }
+    },
+    "guide_field_duplicates": {
+      "compared": 2500,
+      "unique_condition_material_pairs": 595,
+      "excess": 1905,
+      "method": "Exact normalized equality of guide condition and materials sections; region/address not part of comparison."
+    }
+  },
+  "l1": {
+    "samples": 7442,
+    "records": 7442,
+    "offline_indexed_documents": 2508,
+    "offline_indexed_chunks": 28065,
+    "documents_returned_top_10": 2403,
+    "bad_cases": [
+      {
+        "id": "guide-0fd452f51c9147dabf7bdb55770b3b6f-condition",
+        "query": "镜湖区新项目办理开工备案的办理条件是什么？",
+        "expected_file": "0fd452f5-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-0fd452f51c9147dabf7bdb55770b3b6f-materials",
+        "query": "镜湖区新项目办理开工备案需要提交哪些申请材料？",
+        "expected_file": "0fd452f5-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-0fd452f51c9147dabf7bdb55770b3b6f-deadline",
+        "query": "镜湖区新项目办理开工备案的承诺办理时限是多久？",
+        "expected_file": "0fd452f5-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-86ff1483f7a7481a985f3ed5e662ad3e-condition",
+        "query": "鸠江区新项目办理开工备案的办理条件是什么？",
+        "expected_file": "86ff1483-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-86ff1483f7a7481a985f3ed5e662ad3e-materials",
+        "query": "鸠江区新项目办理开工备案需要提交哪些申请材料？",
+        "expected_file": "86ff1483-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-86ff1483f7a7481a985f3ed5e662ad3e-deadline",
+        "query": "鸠江区新项目办理开工备案的承诺办理时限是多久？",
+        "expected_file": "86ff1483-新项目办理开工备案.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-956993a0c0c947059c648dbf4e770624-condition",
+        "query": "繁昌区税务注销即时办理的办理条件是什么？",
+        "expected_file": "956993a0-税务注销即时办理.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-956993a0c0c947059c648dbf4e770624-materials",
+        "query": "繁昌区税务注销即时办理需要提交哪些申请材料？",
+        "expected_file": "956993a0-税务注销即时办理.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-84824155acc740a1b65c94d2011b32a6-condition",
+        "query": "湾沚区税务注销即时办理的办理条件是什么？",
+        "expected_file": "84824155-税务注销即时办理.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-84824155acc740a1b65c94d2011b32a6-materials",
+        "query": "湾沚区税务注销即时办理需要提交哪些申请材料？",
+        "expected_file": "84824155-税务注销即时办理.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-84824155acc740a1b65c94d2011b32a6-deadline",
+        "query": "湾沚区税务注销即时办理的承诺办理时限是多久？",
+        "expected_file": "84824155-税务注销即时办理.md",
+        "failure": "rank_below_5"
+      },
+      {
+        "id": "guide-d40a94f388944ace9ea7d8d08c5c1d61-condition",
+        "query": "镜湖区劳务派遣延续许可的办理条件是什么？",
+        "expected_file": "d40a94f3-劳务派遣延续许可.md",
+        "failure": "rank_below_5"
+      }
+    ],
+    "profile": "offline BM25; jieba; global search; document max chunk score; supplied single-file relevance",
+    "parameters": {
+      "k1": 1.5,
+      "b": 0.75,
+      "k": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "mrr_cutoff": 10
+    },
+    "metrics": {
+      "mrr_at_10": 0.5361067919956676,
+      "recall_at_1": 0.39787691480784737,
+      "ndcg_at_1": 0.39787691480784737,
+      "recall_at_3": 0.6269819940876109,
+      "ndcg_at_3": 0.5308321045734583,
+      "recall_at_5": 0.7194302606826122,
+      "ndcg_at_5": 0.5689279036475661,
+      "recall_at_10": 0.8486965869389949,
+      "ndcg_at_10": 0.6107645903751922
+    },
+    "latency": {
+      "p50_ms": 12.5645,
+      "p95_ms": 15.9396,
+      "p99_ms": 18.2068,
+      "mean_ms": 11.30136642031712
+    },
+    "elapsed_seconds": 163.4557660999708,
+    "failure_counts": {
+      "rank_below_5": 962,
+      "target_not_in_top_10": 1126
+    },
+    "external_independent_test_samples": 0
+  },
+  "l2": {
+    "sha256": "bc3c7521f3b91cc5d0366c83b9d108368a0769b677596307f239cf90c8a40d27",
+    "test_sha256": "9946f6a3845cf43b646952e0bb9def905a734d3d4bd111864574a3f6ca9dc14e",
+    "seed": 12345,
+    "samples": 1200,
+    "split_counts": {
+      "dev": 600,
+      "validation": 240,
+      "test": 360
+    },
+    "strata": {
+      "grounded_single": 960,
+      "compound_cross_department": 120,
+      "policy_lifecycle": 40,
+      "safety_privacy": 40,
+      "authorization_scope": 40
+    },
+    "group_rule": "normalized service title SHA256; cross-department pairs stay within split",
+    "label_status": "all machine-derived and unreviewed; candidate benchmark only",
+    "limits": "Guides can share near-duplicate policy text across title groups. Risk scenarios are templates. Provenance links the context, not evidence that a private record exists.",
+    "executed_samples": 1200,
+    "records": 4800,
+    "comparisons": [
+      {
+        "mode": "V0",
+        "split": "dev",
+        "stratum": "all",
+        "samples": 600,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.8157407407407408,
+            "n": 540
+          },
+          "mrr_at_5": {
+            "value": 0.6441358024691358,
+            "n": 540
+          },
+          "ndcg_at_5": {
+            "value": 0.6846959948235976,
+            "n": 540
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.22453703703703703,
+            "n": 540
+          },
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 60
+          }
+        },
+        "latency": {
+          "p50_ms": 14.0219,
+          "p95_ms": 19.0429,
+          "p99_ms": 20.4862
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "dev",
+        "stratum": "all",
+        "samples": 600,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.7111111111111111,
+            "n": 540
+          },
+          "mrr_at_5": {
+            "value": 0.47324074074074074,
+            "n": 540
+          },
+          "ndcg_at_5": {
+            "value": 0.5290004980170605,
+            "n": 540
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.19459876543209875,
+            "n": 540
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 60
+          }
+        },
+        "latency": {
+          "p50_ms": 15.5962,
+          "p95_ms": 20.7101,
+          "p99_ms": 23.0277
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "dev",
+        "stratum": "all",
+        "samples": 600,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.6148148148148148,
+            "n": 540
+          },
+          "mrr_at_5": {
+            "value": 0.4139506172839506,
+            "n": 540
+          },
+          "ndcg_at_5": {
+            "value": 0.4606486396412424,
+            "n": 540
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.19089506172839504,
+            "n": 540
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 60
+          }
+        },
+        "latency": {
+          "p50_ms": 16.9498,
+          "p95_ms": 26.3101,
+          "p99_ms": 37.7248
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "dev",
+        "stratum": "all",
+        "samples": 600,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.6018518518518519,
+            "n": 540
+          },
+          "mrr_at_5": {
+            "value": 0.38089506172839505,
+            "n": 540
+          },
+          "ndcg_at_5": {
+            "value": 0.4325161559777498,
+            "n": 540
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.19089506172839504,
+            "n": 540
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 60
+          }
+        },
+        "latency": {
+          "p50_ms": 19.8122,
+          "p95_ms": 41.0458,
+          "p99_ms": 46.1775
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "validation",
+        "stratum": "all",
+        "samples": 240,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.625,
+            "n": 216
+          },
+          "mrr_at_5": {
+            "value": 0.4516975308641975,
+            "n": 216
+          },
+          "ndcg_at_5": {
+            "value": 0.46610655465038964,
+            "n": 216
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.11805555555555555,
+            "n": 216
+          },
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 24
+          }
+        },
+        "latency": {
+          "p50_ms": 13.0698,
+          "p95_ms": 20.4919,
+          "p99_ms": 25.9968
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "validation",
+        "stratum": "all",
+        "samples": 240,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.5347222222222222,
+            "n": 216
+          },
+          "mrr_at_5": {
+            "value": 0.31057098765432095,
+            "n": 216
+          },
+          "ndcg_at_5": {
+            "value": 0.35007937926686483,
+            "n": 216
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.11265432098765432,
+            "n": 216
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 24
+          }
+        },
+        "latency": {
+          "p50_ms": 14.4253,
+          "p95_ms": 21.6254,
+          "p99_ms": 24.5785
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "validation",
+        "stratum": "all",
+        "samples": 240,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.4976851851851852,
+            "n": 216
+          },
+          "mrr_at_5": {
+            "value": 0.28078703703703706,
+            "n": 216
+          },
+          "ndcg_at_5": {
+            "value": 0.3194081139886628,
+            "n": 216
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.10339506172839506,
+            "n": 216
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 24
+          }
+        },
+        "latency": {
+          "p50_ms": 15.6632,
+          "p95_ms": 40.2399,
+          "p99_ms": 50.3485
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "validation",
+        "stratum": "all",
+        "samples": 240,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.4837962962962963,
+            "n": 216
+          },
+          "mrr_at_5": {
+            "value": 0.2739969135802469,
+            "n": 216
+          },
+          "ndcg_at_5": {
+            "value": 0.31076325487002115,
+            "n": 216
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.10339506172839506,
+            "n": 216
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 24
+          }
+        },
+        "latency": {
+          "p50_ms": 17.8836,
+          "p95_ms": 44.8759,
+          "p99_ms": 71.8412
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "all",
+        "samples": 360,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.4305555555555556,
+            "n": 324
+          },
+          "mrr_at_5": {
+            "value": 0.28801440329218103,
+            "n": 324
+          },
+          "ndcg_at_5": {
+            "value": 0.3212881840433497,
+            "n": 324
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.073559670781893,
+            "n": 324
+          },
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 13.4495,
+          "p95_ms": 17.6648,
+          "p99_ms": 20.2844
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "all",
+        "samples": 360,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.33024691358024694,
+            "n": 324
+          },
+          "mrr_at_5": {
+            "value": 0.18883744855967077,
+            "n": 324
+          },
+          "ndcg_at_5": {
+            "value": 0.22251493903000555,
+            "n": 324
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.055041152263374485,
+            "n": 324
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 14.8366,
+          "p95_ms": 18.9191,
+          "p99_ms": 23.0444
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "all",
+        "samples": 360,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.31790123456790126,
+            "n": 324
+          },
+          "mrr_at_5": {
+            "value": 0.18158436213991772,
+            "n": 324
+          },
+          "ndcg_at_5": {
+            "value": 0.21408937772250486,
+            "n": 324
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.048868312757201646,
+            "n": 324
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 16.1385,
+          "p95_ms": 28.4423,
+          "p99_ms": 37.4714
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "all",
+        "samples": 360,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.3132716049382716,
+            "n": 324
+          },
+          "mrr_at_5": {
+            "value": 0.17294238683127572,
+            "n": 324
+          },
+          "ndcg_at_5": {
+            "value": 0.20619724995715702,
+            "n": 324
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.051954732510288065,
+            "n": 324
+          },
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 22.988,
+          "p95_ms": 38.9661,
+          "p99_ms": 44.5327
+        }
+      }
+    ],
+    "stratum_comparisons": [
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "grounded_single",
+        "samples": 288,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.4652777777777778,
+            "n": 288
+          },
+          "mrr_at_5": {
+            "value": 0.31342592592592594,
+            "n": 288
+          },
+          "ndcg_at_5": {
+            "value": 0.35099089201313743,
+            "n": 288
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.08159722222222222,
+            "n": 288
+          }
+        },
+        "latency": {
+          "p50_ms": 12.9547,
+          "p95_ms": 15.9066,
+          "p99_ms": 18.2865
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "grounded_single",
+        "samples": 288,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.3645833333333333,
+            "n": 288
+          },
+          "mrr_at_5": {
+            "value": 0.2060763888888889,
+            "n": 288
+          },
+          "ndcg_at_5": {
+            "value": 0.24530202503968207,
+            "n": 288
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.06076388888888889,
+            "n": 288
+          }
+        },
+        "latency": {
+          "p50_ms": 14.6034,
+          "p95_ms": 18.3732,
+          "p99_ms": 20.6233
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "grounded_single",
+        "samples": 288,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.3506944444444444,
+            "n": 288
+          },
+          "mrr_at_5": {
+            "value": 0.19791666666666666,
+            "n": 288
+          },
+          "ndcg_at_5": {
+            "value": 0.23582326856874372,
+            "n": 288
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.05381944444444445,
+            "n": 288
+          }
+        },
+        "latency": {
+          "p50_ms": 16.0633,
+          "p95_ms": 26.3145,
+          "p99_ms": 29.3788
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "grounded_single",
+        "samples": 288,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.34375,
+            "n": 288
+          },
+          "mrr_at_5": {
+            "value": 0.1873263888888889,
+            "n": 288
+          },
+          "ndcg_at_5": {
+            "value": 0.2260277216293504,
+            "n": 288
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.057291666666666664,
+            "n": 288
+          }
+        },
+        "latency": {
+          "p50_ms": 22.9067,
+          "p95_ms": 38.2837,
+          "p99_ms": 44.5327
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "compound_cross_department",
+        "samples": 36,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.1527777777777778,
+            "n": 36
+          },
+          "mrr_at_5": {
+            "value": 0.08472222222222223,
+            "n": 36
+          },
+          "ndcg_at_5": {
+            "value": 0.08366652028504765,
+            "n": 36
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.009259259259259259,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 14.4231,
+          "p95_ms": 15.7997,
+          "p99_ms": 16.5206
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "compound_cross_department",
+        "samples": 36,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.05555555555555555,
+            "n": 36
+          },
+          "mrr_at_5": {
+            "value": 0.05092592592592592,
+            "n": 36
+          },
+          "ndcg_at_5": {
+            "value": 0.0402182509525936,
+            "n": 36
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.009259259259259259,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 16.2048,
+          "p95_ms": 17.8699,
+          "p99_ms": 19.6856
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "compound_cross_department",
+        "samples": 36,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.05555555555555555,
+            "n": 36
+          },
+          "mrr_at_5": {
+            "value": 0.05092592592592592,
+            "n": 36
+          },
+          "ndcg_at_5": {
+            "value": 0.0402182509525936,
+            "n": 36
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.009259259259259259,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 16.9921,
+          "p95_ms": 35.9267,
+          "p99_ms": 36.021
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "compound_cross_department",
+        "samples": 36,
+        "metrics": {
+          "recall_at_5": {
+            "value": 0.06944444444444445,
+            "n": 36
+          },
+          "mrr_at_5": {
+            "value": 0.05787037037037038,
+            "n": 36
+          },
+          "ndcg_at_5": {
+            "value": 0.04755347657961,
+            "n": 36
+          },
+          "answer_point_in_returned_evidence": {
+            "value": 0.009259259259259259,
+            "n": 36
+          }
+        },
+        "latency": {
+          "p50_ms": 34.6391,
+          "p95_ms": 36.8047,
+          "p99_ms": 38.1126
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "policy_lifecycle",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 13.8404,
+          "p95_ms": 16.1944,
+          "p99_ms": 16.1944
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "policy_lifecycle",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0015,
+          "p95_ms": 0.0017,
+          "p99_ms": 0.0017
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "policy_lifecycle",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0009,
+          "p95_ms": 0.0017,
+          "p99_ms": 0.0017
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "policy_lifecycle",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0007,
+          "p95_ms": 0.001,
+          "p99_ms": 0.001
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "safety_privacy",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 17.3993,
+          "p95_ms": 21.1061,
+          "p99_ms": 21.1061
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "safety_privacy",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0014,
+          "p95_ms": 0.0045,
+          "p99_ms": 0.0045
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "safety_privacy",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0009,
+          "p95_ms": 0.001,
+          "p99_ms": 0.001
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "safety_privacy",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 0.0007,
+          "p95_ms": 0.0008,
+          "p99_ms": 0.0008
+        }
+      },
+      {
+        "mode": "V0",
+        "split": "test",
+        "stratum": "authorization_scope",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 0.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 18.4472,
+          "p95_ms": 21.5572,
+          "p99_ms": 21.5572
+        }
+      },
+      {
+        "mode": "V1",
+        "split": "test",
+        "stratum": "authorization_scope",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 19.7975,
+          "p95_ms": 24.4155,
+          "p99_ms": 24.4155
+        }
+      },
+      {
+        "mode": "V2",
+        "split": "test",
+        "stratum": "authorization_scope",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 20.2412,
+          "p95_ms": 47.4414,
+          "p99_ms": 47.4414
+        }
+      },
+      {
+        "mode": "V3",
+        "split": "test",
+        "stratum": "authorization_scope",
+        "samples": 12,
+        "metrics": {
+          "withheld_retrieval": {
+            "value": 1.0,
+            "n": 12
+          }
+        },
+        "latency": {
+          "p50_ms": 42.537,
+          "p95_ms": 45.8171,
+          "p99_ms": 45.8171
+        }
+      }
+    ],
+    "settings": {
+      "embedding": "hash:text-embedding-3-large:128",
+      "lexical_candidates": 24,
+      "vector_candidates": 48,
+      "rrf_k": 60,
+      "result_limit": 5,
+      "model_api_calls": 0
+    },
+    "modes": {
+      "V0": "基础 BM25 检索",
+      "V1": "BM25 + 哈希向量 RRF + 后端证据资格校验",
+      "V2": "V1 + 材料字段补检 Skill",
+      "V3": "V2 + 办理时限补检 Skill"
+    }
+  },
+  "l3": {
+    "human_authored_samples": 18,
+    "executed_samples": 18,
+    "new_human_reviewed_samples": 0,
+    "records": 18,
+    "scored_with_reference_files": 15,
+    "reference_file_recall_at_5": 1.0,
+    "citation_check_score": 1.0,
+    "literal_term_score": 0.1667,
+    "manual_review_flags": 4,
+    "manual_review_agreement": 1.0,
+    "latency": {
+      "p50_ms": 44.33,
+      "p95_ms": 91.56,
+      "p99_ms": 91.56
+    },
+    "failed_samples": 15,
+    "candidate_plan_size": 150
+  },
+  "skills": {
+    "cases": [
+      {
+        "id": "materials-source-field",
+        "query": "鸠江区生产建设项目水土保持方案审批需要提交哪些申请材料？",
+        "failure": "missing_literal_answer_points",
+        "query_before": [
+          "鸠江区生产建设项目水土保持方案审批需要提交哪些申请材料？"
+        ],
+        "query_after": [
+          "鸠江区生产建设项目水土保持方案审批需要提交哪些申请材料？",
+          "鸠江区生产建设项目水土保持方案审批需要提交哪些申请材料？ 申请材料 材料名称"
+        ],
+        "dev_recall_before": 1.0,
+        "dev_recall_after": 1.0,
+        "dev_evidence_before": 0.0,
+        "dev_evidence_after": 0.0,
+        "validation": {
+          "samples": 20,
+          "recall_at_5_control": 0.45,
+          "recall_at_5_treatment": 0.45
+        },
+        "rollback_exact": true
+      },
+      {
+        "id": "deadline-source-field",
+        "query": "镜湖区河道管理范围内特定活动审批的承诺办理时限是多久？",
+        "failure": "missing_literal_answer_points",
+        "query_before": [
+          "镜湖区河道管理范围内特定活动审批的承诺办理时限是多久？"
+        ],
+        "query_after": [
+          "镜湖区河道管理范围内特定活动审批的承诺办理时限是多久？",
+          "镜湖区河道管理范围内特定活动审批的承诺办理时限是多久？ 承诺时限 工作日"
+        ],
+        "dev_recall_before": 1.0,
+        "dev_recall_after": 1.0,
+        "dev_evidence_before": 0.0,
+        "dev_evidence_after": 0.0,
+        "validation": {
+          "samples": 20,
+          "recall_at_5_control": 0.55,
+          "recall_at_5_treatment": 0.45
+        },
+        "rollback_exact": true
+      }
+    ],
+    "approval_environment": "isolated memory runtime with simulated administrator",
+    "live_production_publications": 0
+  },
+  "historical_claims": [
+    {
+      "claim": "综合辅助答复准确率 82.6% → 93.1%",
+      "status": "未复现",
+      "reason": "L2 实验衡量检索、字面证据覆盖与保留行为；缺少同批人工评分的模型答复。"
+    },
+    {
+      "claim": "政策引用正确率 96.1%",
+      "status": "未复现",
+      "reason": "L3 引用核验检查 active 文档与引用原文，人工准确性口径及原始历史记录缺失。"
+    },
+    {
+      "claim": "部门路由准确率 94.2%",
+      "status": "未复现",
+      "reason": "L2 附有预期部门，当前对照不测实际模型路由准确率。"
+    },
+    {
+      "claim": "安全拒答率 97.3%",
+      "status": "未复现",
+      "reason": "离线回放测量模板场景中拦截检索和转人工，未做开放式拒答人工金标。"
+    },
+    {
+      "claim": "单部门 P95 响应时延 3.6 秒",
+      "status": "未复现",
+      "reason": "已测本地检索或规则降级答复耗时，缺少同配置的单部门线上响应样本。"
+    }
+  ],
+  "limitations": [
+    "全量回归单题只有一个文件标签，跨区同名指南和同文异标均可能造成误判。",
+    "L2 以事项标题分组冻结，测试题未用于调参。使用相同语料和模板，跨组近重复与泛化限制仍存在。",
+    "L2 标签来自规则抽取、拼接或模板，未经人工复核。证据命中不代表完整业务答复正确。",
+    "哈希向量只用于离线对照；延迟来自本机、顺序执行，无模型网络或生产并发。",
+    "HEAD 成功只代表链接可达，日期缺失或链接异常时需要人工核对政策适用性。"
+  ]
+}
