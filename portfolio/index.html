@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>12345 政务热线智能工单 Agent — AI 产品经理作品集与 PRD V2.0</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3d36'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='700' fill='%23f1d392' font-family='sans-serif'%3E12345%3C/text%3E%3C/svg%3E">
 <style>
   @page { size: 1280px 720px; margin: 0; }
   * { box-sizing: border-box; }
@@ -285,12 +286,68 @@
     body { background: #ffffff; }
     .slide { margin: 0; box-shadow: none; }
   }
+
+  .deck-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 61, 54, 0.96); color: #eef7f4;
+    padding: 9px 16px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    font-size: 13px;
+  }
+  .deck-bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .deck-bar a, .deck-bar button, .deck-bar select {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 7px; padding: 5px 11px; font-size: 12.5px; text-decoration: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .deck-bar a:hover, .deck-bar button:hover { background: rgba(255,255,255,0.22); }
+  .deck-bar select option { color: #132520; background: #fff; }
+  .deck-bar .btn-gold { background: #c59131; border-color: #dfae52; color: #fff; font-weight: 700; }
+  .deck-viewport { padding: 14px 12px 36px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .slide-scale-wrap { width: 1280px; height: 720px; position: relative; }
+  .slide-scale-wrap > .slide { margin: 0; transform-origin: top left; }
+  @media print {
+    .deck-bar { display: none !important; }
+    .deck-viewport { padding: 0; gap: 0; display: block; }
+    .slide-scale-wrap { width: 1280px !important; height: 720px !important; }
+    .slide-scale-wrap > .slide { transform: none !important; }
+  }
+
 </style>
 </head>
 <body>
+<header class="deck-bar" role="banner">
+  <div class="deck-bar-group">
+    <a href="../#portfolio">← 返回主站</a>
+    <strong style="letter-spacing:0.3px;">12345 AI 产品经理作品集 V2.0（14 页）</strong>
+  </div>
+  <div class="deck-bar-group">
+    <button type="button" id="deck-prev">上一页</button>
+    <select id="deck-jump" aria-label="快速跳转页面">
+      <option value="1">P01 · 封面与四大产品支柱</option>
+      <option value="2">P02 · 立项背景与 MVP 边界</option>
+      <option value="3">P03 · 用户画像与 5 阶段旅程</option>
+      <option value="4">P04 · 需求优先级与方案取舍</option>
+      <option value="5">P05 · 四层系统功能架构图</option>
+      <option value="6">P06 · 四泳道跨角色流程图</option>
+      <option value="7">P07 · UML 时序图 ① 智能立单</option>
+      <option value="8">P08 · UML 时序图 ② 审核与 CAS</option>
+      <option value="9">P09 · 状态机、ER 模型与 RBAC</option>
+      <option value="10">P10 · UML 时序图 ③ 可信 RAG</option>
+      <option value="11">P11 · 实机界面标注 ①</option>
+      <option value="12">P12 · 实机界面标注 ②</option>
+      <option value="13">P13 · UML 时序图 ④ &amp; 复盘</option>
+      <option value="14">P14 · 分层评测与 Roadmap</option>
+    </select>
+    <button type="button" id="deck-next">下一页</button>
+    <a class="btn-gold" href="../PORTFOLIO.pdf" download>下载 PDF ↗</a>
+    <button type="button" onclick="window.print()">打印</button>
+  </div>
+</header>
+<div class="deck-viewport" id="deck-viewport">
 
 <!-- ==================== SLIDE 01: COVER ==================== -->
-<section class="slide cover">
+<section id="slide-1" class="slide cover">
   <div class="cover-badge">AI 产品经理作品集 &amp; 完整 PRD · V2.0 图谱完备版 · 2026.12</div>
   <h1>12345 政务热线智能工单 Agent</h1>
   <p class="lead">面向热线坐席与审核人员，提供从群众口语诉求到<strong>可编辑、可核验、可转派</strong>工单草案的 AI 辅助工作台；通过<strong>四层系统架构、跨角色泳道流、四套 UML 交互时序图与确定性工程护栏</strong>，完整呈现政务高敏感场景的 AI 产品设计与实机验收。</p>
@@ -336,7 +393,7 @@
 </section>
 
 <!-- ==================== SLIDE 02: BACKGROUND & MVP SCOPE ==================== -->
-<section class="slide">
+<section id="slide-2" class="slide">
   <div class="topbar">
     <span class="kicker">01 · 项目立项、业务痛点与 MVP 范围界定</span>
     <span class="page-num">02 / 14</span>
@@ -400,7 +457,7 @@
 </section>
 
 <!-- ==================== SLIDE 03: USER PERSONAS & JOURNEY BLUEPRINT ==================== -->
-<section class="slide">
+<section id="slide-3" class="slide">
   <div class="topbar">
     <span class="kicker">02 · 目标用户画像与端到端业务旅程蓝图</span>
     <span class="page-num">03 / 14</span>
@@ -489,7 +546,7 @@
 </section>
 
 <!-- ==================== SLIDE 04: PRIORITIZATION & ARCHITECTURE TRADEOFFS ==================== -->
-<section class="slide">
+<section id="slide-4" class="slide">
   <div class="topbar">
     <span class="kicker">03 · 需求优先级（R01–R07）与 AI 方案选型取舍</span>
     <span class="page-num">04 / 14</span>
@@ -576,7 +633,7 @@
 </section>
 
 <!-- ==================== SLIDE 05: 4-LAYER SYSTEM ARCHITECTURE ==================== -->
-<section class="slide">
+<section id="slide-5" class="slide">
   <div class="topbar">
     <span class="kicker">04 · 产品功能架构与四层系统拓扑图</span>
     <span class="page-num">05 / 14</span>
@@ -725,7 +782,7 @@
 </section>
 
 <!-- ==================== SLIDE 06: 4-SWIMLANE REQUIREMENTS FLOWCHART ==================== -->
-<section class="slide">
+<section id="slide-6" class="slide">
   <div class="topbar">
     <span class="kicker">05 · 核心业务需求泳道流程图（跨角色端到端协作）</span>
     <span class="page-num">06 / 14</span>
@@ -878,7 +935,7 @@
 </section>
 
 <!-- ==================== SLIDE 07: SEQUENCE DIAGRAM 1 - TICKET CREATION ==================== -->
-<section class="slide">
+<section id="slide-7" class="slide">
   <div class="topbar">
     <span class="kicker">06 · 核心交互时序图 ①：智能立单与工单生成转派</span>
     <span class="page-num">07 / 14</span>
@@ -988,7 +1045,7 @@
 </section>
 
 <!-- ==================== SLIDE 08: SEQUENCE DIAGRAM 2 - REWORK & CAS ==================== -->
-<section class="slide">
+<section id="slide-8" class="slide">
   <div class="topbar">
     <span class="kicker">07 · 核心交互时序图 ②：审核退回、CAS 并发冲突与返工字段保护</span>
     <span class="page-num">08 / 14</span>
@@ -1088,7 +1145,7 @@
 </section>
 
 <!-- ==================== SLIDE 09: STATE MACHINE, ER MODEL & RBAC ==================== -->
-<section class="slide">
+<section id="slide-9" class="slide">
   <div class="topbar">
     <span class="kicker">08 · 工单状态机、核心数据模型（ER）与权限矩阵</span>
     <span class="page-num">09 / 14</span>
@@ -1251,7 +1308,7 @@
 </section>
 
 <!-- ==================== SLIDE 10: SEQUENCE DIAGRAM 3 - RAG & SAFETY ==================== -->
-<section class="slide">
+<section id="slide-10" class="slide">
   <div class="topbar">
     <span class="kicker">09 · 核心交互时序图 ③：可信政策问答、RAG 资格校验与一键转工单</span>
     <span class="page-num">10 / 14</span>
@@ -1349,7 +1406,7 @@
 </section>
 
 <!-- ==================== SLIDE 11: ANNOTATED LIVE SCREENSHOTS 1 ==================== -->
-<section class="slide">
+<section id="slide-11" class="slide">
   <div class="topbar">
     <span class="kicker">10 · PRD 核心界面实机走查 ①：坐席立单与可信政策问答</span>
     <span class="page-num">11 / 14</span>
@@ -1389,7 +1446,7 @@
 </section>
 
 <!-- ==================== SLIDE 12: ANNOTATED LIVE SCREENSHOTS 2 ==================== -->
-<section class="slide">
+<section id="slide-12" class="slide">
   <div class="topbar">
     <span class="kicker">11 · PRD 核心界面实机走查 ②：审核返工与运营治理后台</span>
     <span class="page-num">12 / 14</span>
@@ -1439,7 +1496,7 @@
 </section>
 
 <!-- ==================== SLIDE 13: SEQUENCE DIAGRAM 4 - SKILL GOVERNANCE & BAD CASE ==================== -->
-<section class="slide">
+<section id="slide-13" class="slide">
   <div class="topbar">
     <span class="kicker">12 · 核心交互时序图 ④：反馈驱动 Skill 治理与极端天气 Bad Case 复盘</span>
     <span class="page-num">13 / 14</span>
@@ -1523,7 +1580,7 @@
 </section>
 
 <!-- ==================== SLIDE 14: EVALUATION, ACCEPTANCE & ROADMAP ==================== -->
-<section class="slide">
+<section id="slide-14" class="slide">
   <div class="topbar">
     <span class="kicker">13 · 分层 AI 评测实测数据、2026-12-14 全量验收与 Roadmap</span>
     <span class="page-num">14 / 14</span>
@@ -1610,5 +1667,48 @@
   </div>
 </section>
 
+</div>
+<script>
+(() => {
+  const viewport = document.getElementById('deck-viewport');
+  const slides = [...viewport.querySelectorAll('section.slide')];
+  const wraps = slides.map((s, idx) => {
+    const w = document.createElement('div');
+    w.className = 'slide-scale-wrap';
+    w.id = 'wrap-' + (idx + 1);
+    s.parentNode.insertBefore(w, s);
+    w.appendChild(s);
+    return w;
+  });
+
+  function fit() {
+    const avail = Math.max(300, document.documentElement.clientWidth - 24);
+    const scale = Math.min(1, avail / 1280);
+    wraps.forEach((w, idx) => {
+      w.style.width = Math.round(1280 * scale) + 'px';
+      w.style.height = Math.round(720 * scale) + 'px';
+      slides[idx].style.transform = `scale(${scale})`;
+    });
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  const jump = document.getElementById('deck-jump');
+  let cur = 1;
+  function go(n) {
+    cur = Math.max(1, Math.min(slides.length, n));
+    jump.value = String(cur);
+    wraps[cur - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  jump.addEventListener('change', () => go(Number(jump.value)));
+  document.getElementById('deck-prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('deck-next').addEventListener('click', () => go(cur + 1));
+
+  if (location.hash && /^#slide-(\d+)$/.test(location.hash)) {
+    const target = Number(location.hash.match(/^#slide-(\d+)$/)[1]);
+    setTimeout(() => go(target), 120);
+  }
+})();
+</script>
 </body>
 </html>

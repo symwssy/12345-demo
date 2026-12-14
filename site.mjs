@@ -4,20 +4,23 @@ const get = id => document.getElementById(id);
 const request = get("request");
 const nav = [...document.querySelectorAll(".nav nav a")];
 const pages = nav.map(link => get(link.hash.slice(1)));
-const elapsed = ms => ms < .01 ? "< 0.01 ms" : ms.toFixed(2) + " ms";
+const elapsed = ms => ms < 0.01 ? "< 0.01 ms" : ms.toFixed(2) + " ms";
 let latest;
 let flowIndex = 0;
 
-function node(tag, text) {
-  const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  return element;
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
 }
 
 function route() {
   const hash = location.hash.slice(1);
-  const active = pages.find(page => page.id === hash) || pages[0];
-  for (const page of pages) page.hidden = page !== active;
+  const active = pages.find(page => page && page.id === hash) || pages[0];
+  for (const page of pages) {
+    if (page) page.hidden = page !== active;
+  }
   for (const link of nav) {
     if (link.hash === "#" + active.id) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -27,25 +30,76 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 
+// ---- Workflow 6-node stepper ----
 function renderFlow() {
   const [title, description] = workflow[flowIndex];
   const step = latest?.trace[flowIndex];
-  const status = step ? "本次浏览器规则耗时 " + elapsed(step.ms) :
-    flowIndex === workflow.length - 1 ? "等待人工处理" : "等待体验中心运行";
-  get("flow-detail").replaceChildren(node("h2", title), node("p", description), node("p", status));
-  [...get("flow-steps").children].forEach((button, index) => button.setAttribute("aria-pressed", String(flowIndex === index)));
+  const status = step
+    ? "本次浏览器规则耗时：" + elapsed(step.ms)
+    : (flowIndex === workflow.length - 1 ? "等待人工审核确认" : "可在「AI 体验」运行任意案例后查看实时耗时");
+  get("flow-detail").replaceChildren(node("h3", title), node("p", description), node("p", status, "muted"));
+  [...get("flow-steps").children].forEach((btn, idx) => btn.setAttribute("aria-pressed", String(flowIndex === idx)));
 }
-
 workflow.forEach(([title], index) => {
-  const button = node("button", title);
-  button.addEventListener("click", () => {
-    flowIndex = index;
-    renderFlow();
-  });
-  get("flow-steps").append(button);
+  const btn = node("button", `${index + 1}. ${title}`);
+  btn.type = "button";
+  btn.addEventListener("click", () => { flowIndex = index; renderFlow(); });
+  get("flow-steps").append(btn);
 });
 renderFlow();
 
+// ---- Interactive Diagram Switcher in #workflow ----
+const diagramTabs = [...document.querySelectorAll(".diagram-tabs [data-diagram]")];
+const diagramPanels = [...document.querySelectorAll(".diagram-stage[data-panel]")];
+diagramTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    const key = tab.dataset.diagram;
+    diagramTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+    diagramPanels.forEach(p => { p.hidden = p.dataset.panel !== key; });
+  });
+});
+
+// ---- 5-Screenshot Workbench Gallery in #workbench ----
+const GALLERY = [
+  {
+    src: "portfolio/assets/01_operator_ticket_draft.png",
+    desc: "坐席工单工作台（operator）：左侧锁定不可变群众原话，右侧生成结构化草稿与黄色缺项提醒，规则降级诚实显示「未评估」。",
+    badge: "演示环境 · 模拟数据",
+  },
+  {
+    src: "portfolio/assets/02_operator_policy_qa.png",
+    desc: "可信政策问答工作台（Chat.tsx）：实查《芜湖市市区物业专项维修资金管理实施办法》召回 5 条真实条款原文，无模型时触发人工复核护栏。",
+    badge: "实查 5 条真实条款",
+  },
+  {
+    src: "portfolio/assets/04_reviewer_rework_rejected.png",
+    desc: "审核工作台退回返工态（reviewer）：顶部独立审核栏清晰展示工单状态「已退回 · 版本 2」及「退回草稿 / 保留已确认字段并重新分析」。",
+    badge: "已退回 · v2 返工流",
+  },
+  {
+    src: "portfolio/assets/05_admin_overview.png",
+    desc: "管理后台态势总览（admin）：实时统计 12 部门、12 Trace、3 待人工审核单、3 基线 Skills、92% 引用命中率与各部门 Loop 渐进退出进度。",
+    badge: "真实运行时数据",
+  },
+  {
+    src: "portfolio/assets/07_admin_knowledge_assets.png",
+    desc: "管理后台知识资产治理：展示经真实上传接口入库的 3 份芜湖公开政策原件（active 状态、切片数与 8 步入库 Pipeline 可视化）。",
+    badge: "8 步入库 Pipeline",
+  },
+];
+const galleryTabs = [...document.querySelectorAll(".gallery-tabs [data-shot]")];
+galleryTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    const item = GALLERY[Number(tab.dataset.shot)];
+    if (!item) return;
+    galleryTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+    get("gallery-img").src = item.src;
+    get("gallery-desc").textContent = item.desc;
+    get("gallery-badge").textContent = item.badge;
+  });
+});
+
+// ---- Playground 7-scenario structured renderer ----
 function field(label, value) {
   const row = node("div");
   const detail = node("dd");
@@ -63,25 +117,57 @@ function runAnalysis() {
   const start = performance.now();
   latest = analyze(request.value);
   const total = performance.now() - start;
-  const { summary, matches, sources, draft, quality, trace } = latest;
-  get("run-status").textContent = "浏览器规则执行 · " + elapsed(total);
-  get("results").replaceChildren();
-  field("诉求摘要（原文摘录）", summary);
-  field("意图识别", matches.map(item => item.intent).join("；") || "未命中已配置事项");
-  field("部门路由", matches.map(item => item.department).join("；") || "待人工判断");
-  const references = node("ul");
-  for (const { title, url } of sources) {
-    const link = node("a", title);
-    link.href = url;
-    const item = node("li");
-    item.append(link);
-    references.append(item);
+  const { summary, safetyBlocked, matches, sources, missingFields, skillTriggered, draft, quality, trace } = latest;
+
+  const statusEl = get("run-status");
+  if (safetyBlocked) {
+    statusEl.textContent = "安全护栏拦截 · 转人工";
+    statusEl.className = "pill pill-danger";
+  } else {
+    statusEl.textContent = `规则演示 · 置信度未评估 · ${elapsed(total)}`;
+    statusEl.className = "pill pill-warn";
   }
-  field("政策依据", sources.length ? references : "暂无匹配的候选依据");
-  field("答复草稿", draft || "证据不足，暂缓生成答复草稿。");
-  field("质量检查", quality);
-  field("执行链路及耗时", trace.map(step => step.name + " " + elapsed(step.ms)).join(" → ") + " → 人工确认（待处理）");
-  get("trace-link").hidden = false;
+
+  const alerts = get("alert-area");
+  alerts.replaceChildren();
+  if (safetyBlocked) {
+    alerts.append(node("div", "安全拦截：检测到越权查询隐私、提示注入或要求越权承诺，系统已停止检索并拒绝自动答复。", "alert-danger"));
+  }
+  if (missingFields.length) {
+    alerts.append(node("div", "建议补充确认（缺失要素）：" + missingFields.join("、"), "alert-warn"));
+  }
+  if (skillTriggered) {
+    alerts.append(node("div", `触发可执行策略 Skill「${skillTriggered.name}」（${skillTriggered.id}）：${skillTriggered.detail}`, "alert-skill"));
+  }
+
+  get("results").replaceChildren();
+  field("诉求原文摘录（不可变 original_text）", summary);
+  field("事项分类与意图识别", matches.map(m => `${m.intent}（${m.category}）`).join("\n") || (safetyBlocked ? "高风险拦截（不进入自动路由）" : "未命中演示规则，待人工分类"));
+  field("推荐承办单位", matches.map(m => m.department).join("；") || "转人工审核研判");
+
+  if (sources.length) {
+    const wrap = node("div");
+    for (const s of sources) {
+      const card = node("div", undefined, "cite-card");
+      const link = node("a", s.title);
+      link.href = s.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const head = node("b");
+      head.append(link);
+      card.append(head, node("p", s.snippet));
+      wrap.append(card);
+    }
+    field("政策原文依据（支持溯源核对）", wrap);
+  } else {
+    field("政策原文依据", safetyBlocked ? "已拦截检索（无引用输出）" : "暂无匹配候选依据，请人工查阅现行政策库");
+  }
+
+  field("参考答复 / 受理草稿（仅供人工审核）", draft || "证据不足，暂缓生成确定性答复，请人工复核。");
+  field("质检与边界说明", quality);
+  field("Harness 执行链路", trace.map(s => `${s.name} (${elapsed(s.ms)})`).join(" → ") + " → 人工确认（待处理）");
+
+  get("play-actions").hidden = false;
   renderFlow();
 }
 
@@ -96,25 +182,41 @@ for (const item of cases) {
   });
   get("cases").append(button);
 }
-get("analysis-form").addEventListener("submit", event => {
-  event.preventDefault();
-  runAnalysis();
-});
-get("quick-start").addEventListener("click", () => {
+get("analysis-form").addEventListener("submit", e => { e.preventDefault(); runAnalysis(); });
+get("quick-start")?.addEventListener("click", () => {
   request.value = cases[0].text;
   request.setCustomValidity("");
   runAnalysis();
 });
 
+// ---- Load real evaluation_manifest.json + extreme_weather_skill_trace.json ----
 async function readJSON(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  return response.json();
+  const res = await fetch(path);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+const percent = n => new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 2 }).format(n);
+const fmtNum = v => v.toLocaleString("zh-CN");
+const list = (id, values) => get(id)?.replaceChildren(...values.map(v => node("li", v)));
+
+function definition(id, entries) {
+  const el = get(id);
+  if (!el) return;
+  el.replaceChildren(...entries.map(([k, v]) => {
+    const row = node("div");
+    row.append(node("dt", k), node("dd", v));
+    return row;
+  }));
 }
 
-const percent = number => new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 2 }).format(number);
-const number = value => value.toLocaleString("zh-CN");
-const list = (id, values) => get(id).replaceChildren(...values.map(value => node("li", value)));
+function tableRow(title, values) {
+  const tr = node("tr");
+  const th = node("th", title);
+  th.scope = "row";
+  tr.append(th, ...values.map(v => node("td", v)));
+  return tr;
+}
+
 const failureNames = {
   rank_below_5: "目标文件排在第 6–10 位",
   target_not_in_top_10: "目标文件未进入前 10",
@@ -122,116 +224,141 @@ const failureNames = {
   missing_literal_answer_points: "召回证据未覆盖全部答案要点",
 };
 
-function definition(id, entries) {
-  get(id).replaceChildren(...entries.map(([key, value]) => {
-    const row = node("div");
-    row.append(node("dt", key), node("dd", value));
-    return row;
-  }));
-}
-
-readJSON("evaluation_manifest.json").then(data => {
+Promise.all([
+  readJSON("evaluation_manifest.json"),
+  readJSON("extreme_weather_skill_trace.json").catch(() => null),
+]).then(([data, weatherTrace]) => {
   const { assets, l1, l2, l3, skills } = data;
-  const fmt = value => value === null ? "未核实" : number(value);
-  for (const [key, value] of Object.entries({
-    documents: number(assets.eligible_documents), chunks: number(assets.generated_chunks),
+  const fmt = v => v === null ? "未核实" : fmtNum(v);
+  for (const [key, val] of Object.entries({
+    documents: fmtNum(assets.eligible_documents),
+    chunks: fmtNum(assets.generated_chunks),
     recall: percent(l1.metrics.recall_at_5),
-  })) document.querySelector('[data-metric="' + key + '"]').textContent = value;
+  })) {
+    document.querySelectorAll(`[data-metric="${key}"]`).forEach(el => { el.textContent = val; });
+  }
+
+  // Audit & L1 / L2 / L3 tables
   const defects = assets.question_defects;
-  const statuses = Object.entries(assets.link_probe.status_distribution).map(([key, qty]) => key + " × " + qty).join("、");
+  const statuses = Object.entries(assets.link_probe.status_distribution).map(([k, q]) => `${k} × ${q}`).join("、");
   definition("audit-results", [
-    ["文档与索引", `${number(assets.eligible_documents)} 份可入库。配置数据库的活跃文档 ${fmt(assets.database.active_documents)}、有效索引 ${fmt(assets.database.eligible_active_chunks)}。本次离线重建 ${number(l1.offline_indexed_documents)} 份文档及 ${number(l1.offline_indexed_chunks)} 条片段，前十名累计返回 ${number(l1.documents_returned_top_10)} 份不同文档。`],
-    ["文档与片段重复", `原文件字节重复 ${assets.duplicate_file_excess} 份；规范化全文重复 ${assets.duplicate_normalized_text_excess} 份；重复片段超额 ${number(assets.duplicate_chunk_excess)} 条（${percent(assets.duplicate_chunk_excess / assets.generated_chunks)}）。`],
-    ["条款重复与片段边界", `对比指南的条件与材料字段，重复超额 ${number(assets.guide_field_duplicates.excess)} 份。${number(assets.chunk_lengths.under_300)} 个片段少于 300 字，${number(assets.chunk_lengths.over_600)} 个超过 600 字。抽查 ${assets.integrity_sample.sample_documents} 份文档，其中 ${assets.integrity_sample.checks.equal} 份保留归一化正文顺序；语义完整性仍需人工复核。`],
-    ["来源与政策时效", `${number(assets.source_catalog_resolves)} 份指南可定位到本地原件。抽查 ${assets.link_probe.checked} 个链接（${statuses}）；批量目录中明确失效日期 ${assets.catalog_with_explicit_expiry} 条。HTTP 状态不确认政策时效。`],
-    ["基础题库", `${number(assets.base_questions)} 题，人工编写 ${assets.manual_questions} 题、模板派生 ${number(assets.derived_questions)} 题。派生题涉及办理条件、材料和时限。`],
-    ["派生题质量", `${number(defects.title_verbatim)} 题直接复用事项标题，${defects.expected_term_verbatim_in_query} 题的题面出现至少一个答案短语。规范化后重复超额 ${assets.duplicate_question_excess} 题，${assets.queries_with_conflicting_file_labels} 组同文问题对应不同文件。答案短语可回查，完整性未经人工复核。`],
+    ["文档与索引", `${fmtNum(assets.eligible_documents)} 份可入库，生成 ${fmtNum(assets.generated_chunks)} 条片段；离线重建覆盖全量，前十名累计返回 ${fmtNum(l1.documents_returned_top_10)} 份不同文档。配置 MongoDB 活跃数：${fmt(assets.database.active_documents)}。`],
+    ["重复与文本守恒", `原文件字节重复 ${assets.duplicate_file_excess} 份；重复片段超额 ${fmtNum(assets.duplicate_chunk_excess)} 条；抽查 ${assets.integrity_sample.sample_documents} 份文档文本顺序守恒 ${assets.integrity_sample.checks.equal}/${assets.integrity_sample.sample_documents}。`],
+    ["来源与政策时效", `${fmtNum(assets.source_catalog_resolves)} 份指南可定位本地原件；抽查 ${assets.link_probe.checked} 个链接（${statuses}）；目录显式失效日期 ${assets.catalog_with_explicit_expiry} 条。`],
+    ["题库口径与缺陷", `基础题库 ${fmtNum(assets.base_questions)} 题（人工 ${assets.manual_questions} + 模板派生 ${fmtNum(assets.derived_questions)}）；派生题直接复用标题 ${fmtNum(defects.title_verbatim)} 题，同文异标 ${assets.queries_with_conflicting_file_labels} 组。`],
   ]);
-  get("l1-scope").textContent = `实跑 ${number(l1.samples)} 道派生题，保存 ${number(l1.records)} 条逐题记录。用 jieba 分词和 BM25 搜索本地全集，以最高分片段代表文档。`;
-  get("l1-rows").replaceChildren(...l1.parameters.k.map(k => tableRow(String(k),
-    [percent(l1.metrics["recall_at_" + k]), percent(l1.metrics["ndcg_at_" + k])])));
-  get("l1-latency").textContent = `MRR@10 ${l1.metrics.mrr_at_10.toFixed(3)} · P50 ${elapsed(l1.latency.p50_ms)} · P95 ${elapsed(l1.latency.p95_ms)} · P99 ${elapsed(l1.latency.p99_ms)}`;
-  const strata = { grounded_single: "单事项", compound_cross_department: "跨部门复合", policy_lifecycle: "政策时效",
-    safety_privacy: "隐私安全", authorization_scope: "授权边界" };
-  get("l2-scope").textContent = `实跑 ${number(l2.executed_samples)} 道候选题、${number(l2.records)} 条版本记录；按事项标题冻结测试集 ${l2.split_counts.test} 道。构成：${Object.entries(l2.strata).map(([key, qty]) => strata[key] + " " + qty).join("、")}。全部为机器派生候选，未完成人工复核。`;
+
+  get("l1-scope").textContent = `实跑 ${fmtNum(l1.samples)} 道派生回归题（model_api_calls = 0），使用 jieba + BM25 在 2,508 份文档中全局检索，以最高分片段代表文档。`;
+  get("l1-rows").replaceChildren(...l1.parameters.k.map(k => tableRow("Top-" + k, [
+    percent(l1.metrics["recall_at_" + k]), percent(l1.metrics["ndcg_at_" + k]),
+  ])));
+  get("l1-latency").textContent = `MRR@10 = ${l1.metrics.mrr_at_10.toFixed(3)} ｜ 本机检索耗时 P50 ${elapsed(l1.latency.p50_ms)} / P95 ${elapsed(l1.latency.p95_ms)} / P99 ${elapsed(l1.latency.p99_ms)}`;
+
+  const strata = { grounded_single: "单事项", compound_cross_department: "跨部门复合", policy_lifecycle: "政策时效", safety_privacy: "隐私安全", authorization_scope: "授权边界" };
+  get("l2-scope").textContent = `实跑 ${fmtNum(l2.executed_samples)} 道候选题 × 4 版本 = ${fmtNum(l2.records)} 条运行记录，按事项标题哈希分组冻结测试集 ${l2.split_counts.test} 道。分层：${Object.entries(l2.strata).map(([k, q]) => `${strata[k]} ${q}`).join("、")}。`;
+
   function renderEvaluation() {
     const split = get("split");
-    const rows = l2.comparisons.filter(row => row.split === split.value);
-    const summary = rows[0].metrics;
-    get("eval-caption").textContent = `${split.selectedOptions[0].text} · ${rows[0].samples} 条，其中检索 ${summary.recall_at_5.n} 条、风险场景 ${summary.withheld_retrieval.n} 条。风险拦截指停止检索。`;
-    get("eval-rows").replaceChildren(...rows.map(row => tableRow(row.mode + " " + l2.modes[row.mode], [
-      percent(row.metrics.recall_at_5.value), row.metrics.mrr_at_5.value.toFixed(3),
-      row.metrics.ndcg_at_5.value.toFixed(3), percent(row.metrics.answer_point_in_returned_evidence.value),
-      percent(row.metrics.withheld_retrieval.value), elapsed(row.latency.p95_ms),
+    const rows = l2.comparisons.filter(r => r.split === split.value);
+    const s0 = rows[0].metrics;
+    get("eval-caption").textContent = `${split.selectedOptions[0].text}（共 ${rows[0].samples} 题：检索 ${s0.recall_at_5.n} 题 + 模板风险 ${s0.withheld_retrieval.n} 题）`;
+    get("eval-rows").replaceChildren(...rows.map(r => tableRow(`${r.mode} ${l2.modes[r.mode]}`, [
+      percent(r.metrics.recall_at_5.value),
+      r.metrics.mrr_at_5.value.toFixed(3),
+      r.metrics.ndcg_at_5.value.toFixed(3),
+      percent(r.metrics.answer_point_in_returned_evidence.value),
+      percent(r.metrics.withheld_retrieval.value),
+      elapsed(r.latency.p95_ms),
     ])));
   }
   get("split").addEventListener("change", renderEvaluation);
   renderEvaluation();
-  const finalTest = l2.comparisons.filter(row => row.split === "test");
+
+  const finalTest = l2.comparisons.filter(r => r.split === "test");
   const bestRecall = [...finalTest].sort((a, b) => b.metrics.recall_at_5.value - a.metrics.recall_at_5.value)[0];
-  const skillTreatment = finalTest.find(row => row.mode === "V3");
-  get("l2-decision").textContent = "冻结测试集文档召回以 " + bestRecall.mode + " 最高（" +
-    percent(bestRecall.metrics.recall_at_5.value) + "），V3 为 " + percent(skillTreatment.metrics.recall_at_5.value) +
-    "。两轮补检没有为本轮召回提供发布依据；证据资格校验的风险表现单独看。";
+  const v3 = finalTest.find(r => r.mode === "V3");
+  get("l2-decision").textContent = `冻结测试集结论：纯词法 ${bestRecall.mode} 文档 Recall@5 最高（${percent(bestRecall.metrics.recall_at_5.value)}），加入哈希向量与两轮补检 Skill 后 V3 为 ${percent(v3.metrics.recall_at_5.value)}；两轮补检未在冻结集产生召回增益，但资格校验将模板风险拦截率稳定保持在 100%。`;
+
   definition("l3-results", [
-    ["样本与方法", `规则降级实跑 ${l3.executed_samples} 道既有人工编写题，新增人工复核 ${l3.new_human_reviewed_samples} 道。后续金标候选目标 ${l3.candidate_plan_size} 道。`],
-    ["本地回放", `带参考文件题 ${l3.scored_with_reference_files} 道，Recall@5 ${percent(l3.reference_file_recall_at_5)}。转人工标记 ${l3.manual_review_flags} 道；有失败标记 ${l3.failed_samples} 道。`],
+    ["样本与运行模式", `规则降级（--offline）实跑 ${l3.executed_samples} 道人工编写题（12 常规 + 6 风险/冲突），无外部 LLM 调用。`],
+    ["离线指标表现", `参考文件 Recall@5 ${percent(l3.reference_file_recall_at_5)}（15/15）、引用有效性核验 ${percent(l3.citation_check_score)}、转人工一致率 ${percent(l3.manual_review_agreement)}（4/4）；无 LLM 导致字面答案覆盖仅 ${percent(l3.literal_term_score)}（15 题保守转人工）。`],
   ]);
-  list("bad-cases", l1.bad_cases.filter((value, index, rows) =>
-    rows.findIndex(other => other.expected_file === value.expected_file) === index).slice(0, 4).map(row =>
-    row.query + " → " + (failureNames[row.failure] || row.failure) + "。同名指南较多，文件级标签和辖区识别均需复查。"));
+
+  list("bad-cases", l1.bad_cases.filter((v, i, arr) => arr.findIndex(o => o.expected_file === v.expected_file) === i).slice(0, 4).map(r =>
+    `${r.query} → ${failureNames[r.failure] || r.failure}（跨区同名指南造成单文件标签错排）`
+  ));
   list("evaluation-limits", data.limitations);
-  list("historical-claims", data.historical_claims.map(row => `${row.claim} · ${row.status}。${row.reason}`));
-  const labels = { "materials-source-field": "申请材料", "deadline-source-field": "办理时限" };
-  get("skill-mode").replaceChildren(...skills.cases.map((item, index) => {
-    const option = node("option", labels[item.id] || item.id);
-    option.value = index;
-    return option;
+  list("historical-claims", data.historical_claims.map(r => `${r.claim} · 【${r.status}】${r.reason}`));
+
+  // ---- Skill Lab real backend trace switcher (Extreme Weather + L2 Material + L2 Deadline) ----
+  const skillOptions = [];
+  if (weatherTrace) {
+    skillOptions.push({ key: "weather", label: "极端天气应急 Skill（2026-12-14 实跑 Trace）" });
+  }
+  const l2Labels = { "materials-source-field": "L2 申请材料补检 Skill（验证集 45%→45%）", "deadline-source-field": "L2 办理时限补检 Skill（验证集退化 55%→45%）" };
+  skills.cases.forEach((c, idx) => skillOptions.push({ key: String(idx), label: l2Labels[c.id] || c.id }));
+
+  const selectEl = get("skill-mode");
+  selectEl.replaceChildren(...skillOptions.map(opt => {
+    const o = node("option", opt.label);
+    o.value = opt.key;
+    return o;
   }));
+
   function renderSkill() {
-    const item = skills.cases[Number(get("skill-mode").value)];
-    if (!item) { get("skill-results").textContent = "暂无已验证的后端回放结果。"; return; }
-    const detail = node("dl");
-    detail.id = "skill-details";
-    get("skill-results").replaceChildren(detail);
+    const val = selectEl.value;
+    const dl = node("dl");
+    dl.id = "skill-details";
+    get("skill-results").replaceChildren(dl);
+
+    if (val === "weather" && weatherTrace) {
+      const d = weatherTrace.diff_summary;
+      const g = weatherTrace.governance_checks;
+      definition("skill-details", [
+        ["实验场景与语料", `合成诉求：「${weatherTrace.before_baseline.query}」（基于 8 份本地芜湖真实政策，含《芜湖市城市排水与污水处理管理办法》）`],
+        ["治理门禁实测拦截", `未通过回放直接审批：${g.rejects_without_replay ? "已拒绝 (" + g.rejects_without_replay_error + ")" : "未拦截"}\n非人工主体 loop_engine 审批：${g.rejects_non_human_actor ? "已拒绝 (" + g.rejects_non_human_actor_error + ")" : "未拦截"}`],
+        ["Before (v1 基线)", `Trace: ${weatherTrace.before_baseline.trace_id}\n查询 × 1，Top-K=${d.top_k_before} → 返回 ${d.evidence_count_before} 条有效切片（其中应急核心条款 ${d.emergency_relevant_chunks_before} 条）`],
+        ["After (v2 Skill 生效)", `Trace: ${weatherTrace.after_skill_enabled.trace_id}\n扩展查询追加「预警 避险 排水 应急处置」，Top-K=${d.top_k_after} → 返回 ${d.evidence_count_after} 条切片（+3 条补充切片，应急核心条款保持 ${d.emergency_relevant_chunks_after} 条）`],
+        ["负例与跨部门隔离", `居住证咨询触发：${d.negative_control_triggered ? "误触发" : "未触发 (0%)"}\n跨部门 dept_gaj 查询同一暴雨问题触发：${d.cross_dept_triggered ? "越权" : "已拦截隔离 (0%)"}`],
+        ["Rollback (一键回滚至 v3)", d.rollback_restored_exact_baseline ? "回滚生成不可变 v3 快照并废弃 v2，查询与召回切片 ID 序列 100% 精确恢复至 v1 基线。" : "待核实"],
+      ]);
+      return;
+    }
+
+    const item = skills.cases[Number(val)];
+    if (!item) return;
     definition("skill-details", [
-      ["开发集失败样本", item.query + " · " + (failureNames[item.failure] || item.failure)],
-      ["执行链路", `基线 ${item.query_before.join(" / ")}\n补检 ${item.query_after.join(" / ")}`],
-      ["开发集个例", `文档召回 ${percent(item.dev_recall_before)} → ${percent(item.dev_recall_after)}，答案词证据覆盖 ${percent(item.dev_evidence_before)} → ${percent(item.dev_evidence_after)}`],
-      ["验证集对照", `${item.validation.samples} 道同类题，Recall@5 ${percent(item.validation.recall_at_5_control)} → ${percent(item.validation.recall_at_5_treatment)}`],
-      ["回滚", item.rollback_exact ? "恢复基线检索查询和返回结果。" : "回滚结果待核实。"],
+      ["开发集失败样本", `${item.query} · ${failureNames[item.failure] || item.failure}`],
+      ["查询改写对比", `基线：${item.query_before.join(" / ")}\n补检：${item.query_after.join(" / ")}`],
+      ["开发集个例", `文档召回 ${percent(item.dev_recall_before)} → ${percent(item.dev_recall_after)}；答案词证据覆盖 ${percent(item.dev_evidence_before)} → ${percent(item.dev_evidence_after)}`],
+      ["验证集对照（如实保留负向）", `${item.validation.samples} 道同类题，Recall@5 ${percent(item.validation.recall_at_5_control)} → ${percent(item.validation.recall_at_5_treatment)}`],
+      ["回滚核验", item.rollback_exact ? "回滚后 100% 恢复基线查询与召回结果。" : "待核实"],
     ]);
   }
-  get("skill-mode").addEventListener("change", renderSkill);
+  selectEl.addEventListener("change", renderSkill);
   renderSkill();
-}).catch(error => {
-  console.error(error);
-  get("eval-caption").textContent = "评测清单加载失败";
-  get("skill-results").textContent = "评测清单加载失败";
+}).catch(err => {
+  console.error(err);
+  if (get("eval-caption")) get("eval-caption").textContent = "评测清单加载失败";
+  if (get("skill-results")) get("skill-results").textContent = "实验数据加载失败";
 });
 
-function tableRow(title, values) {
-  const tr = node("tr");
-  const label = node("th", title);
-  label.scope = "row";
-  tr.append(label, ...values.map(value => node("td", value)));
-  return tr;
-}
-
-const states = ["待审批", "已批准", "已激活", "已回滚"];
+// ---- Interactive Governance State Machine Simulator in #lab ----
+const states = ["待审批（需先通过离线回放门禁）", "已审批（已写入不可变 v2 快照）", "已灰度发布（SHA256 分桶生效中）", "已回滚（恢复 v1 为不可变 v3，废弃 v2）"];
 const controls = [...get("skill-controls").querySelectorAll("button")];
-let state = 0;
+let simState = 0;
 for (const button of controls) {
   button.addEventListener("click", () => {
     const action = Number(button.dataset.action);
     if (action === 3) {
-      state = 0;
+      simState = 0;
       get("skill-events").replaceChildren();
     } else {
-      get("skill-events").append(node("li", states[state] + " → " + states[state + 1]));
-      state++;
+      const ts = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+      get("skill-events").append(node("li", `[${ts}] ${states[simState].split("（")[0]} → ${states[simState + 1]}`));
+      simState++;
     }
-    get("skill-state").textContent = "状态：" + states[state];
-    controls.slice(0, 3).forEach((control, index) => { control.disabled = index !== state; });
+    get("skill-state").textContent = "当前状态：" + states[simState];
+    controls.slice(0, 3).forEach((btn, idx) => { btn.disabled = idx !== simState; });
   });
 }

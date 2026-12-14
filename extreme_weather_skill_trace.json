@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T09:43:39.396923+00:00",
+  "environment": {
+    "storage": "MemoryStore (isolated offline process)",
+    "embedding": "hash:text-embedding-3-large:128",
+    "reranker_enabled": false,
+    "llm_api_calls": 0,
+    "approval_actor": "offline_simulated_admin",
+    "note": "Real production SkillExecutor + RetrievalAgent + EvidenceQualifier + StrategyGovernor executed over local Wuhu public policy snapshots; offline deterministic retrieval, not live LLM generation."
+  },
+  "ingested_corpus": [
+    {
+      "dept_id": "dept_cgzfj",
+      "file": "department_files/城市管理局/芜湖市城市排水与污水处理管理办法.docx",
+      "sha256": "1726a778b71a6a03ec19fd9503e6fa939d5c9c9cee59d546238b5b076d520647",
+      "doc_id": "32763109e0824b718359df4479bc5e11",
+      "title": "芜湖市城市排水与污水处理管理办法",
+      "version": "1.0",
+      "chunks": 10
+    },
+    {
+      "dept_id": "dept_cjj",
+      "file": "department_files/住房和城乡建设局/芜湖市市区物业专项维修资金管理实施办法.docx",
+      "sha256": "23c71c2fd37d9bae44975bad76b12c4441c3272ac88f0ee9a7ab8fea724627f4",
+      "doc_id": "a452ce0147a04936bc8225109b924b0f",
+      "title": "芜湖市市区物业专项维修资金管理实施办法",
+      "version": "1.0",
+      "chunks": 10
+    },
+    {
+      "dept_id": "dept_cjj",
+      "file": "department_files/住房和城乡建设局/芜湖市市区国有土地上房屋征收补偿补助奖励规定.pdf",
+      "sha256": "605fbd626191bfccc0e9e1b41fb26833c649025ee4d12f5c5a153c1f4b758db9",
+      "doc_id": "3069cf937f5648a580ebdcac4c7a6076",
+      "title": "芜湖市市区国有土地上房屋征收补偿补助奖励规定",
+      "version": "1.0",
+      "chunks": 20
+    },
+    {
+      "dept_id": "dept_jtj",
+      "file": "department_files/交通运输局/芜湖市网络预约出租汽车经营服务管理实施细则.docx",
+      "sha256": "7e80897926ee65bac1e1a8be5f4c9e1cbe48010e8e82a4fe65a3d0675fad4c74",
+      "doc_id": "4b21e9aa1ff0443f9a38ce8dd2fafcbc",
+      "title": "芜湖市网络预约出租汽车经营服务管理实施细则",
+      "version": "1.0",
+      "chunks": 9
+    },
+    {
+      "dept_id": "dept_jtj",
+      "file": "department_files/交通运输局/芜湖市轨道交通管理办法.docx",
+      "sha256": "be913664dd486e3c989012e9fcbc0b2a190186e723937bb68522a76b145738b3",
+      "doc_id": "beda89b78e7d4a74ad465ca87c345576",
+      "title": "芜湖市轨道交通管理办法",
+      "version": "1.0",
+      "chunks": 24
+    },
+    {
+      "dept_id": "dept_ybj",
+      "file": "department_files/医疗保障局/门诊慢特病待遇申请办理指南.md",
+      "sha256": "0cc0b8be6e41416ac7e09fea3473edd701068e55b4c782329dd58a3edb365292",
+      "doc_id": "e9a4dde8baa54292bed3a565684e091c",
+      "title": "门诊慢特病待遇申请办理指南",
+      "version": "1.0",
+      "chunks": 7
+    },
+    {
+      "dept_id": "dept_gaj",
+      "file": "department_files/公安局/居住证申领签注及变更登记办理指南.md",
+      "sha256": "4ba893744b865c560c45f7afb39ddfb229ae533c7dae62b42b342653e7c2f04b",
+      "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+      "title": "居住证申领签注及变更登记办理指南",
+      "version": "1.0",
+      "chunks": 7
+    },
+    {
+      "dept_id": "dept_mzj",
+      "file": "department_files/民政局/城乡居民最低生活保障办事指南.md",
+      "sha256": "19baeede0056a0128b91fbc2bc012ad87464ef94d364f9ff494a891eb809a5aa",
+      "doc_id": "c1dc40b36ab94f6fbfa78348cf8ccd59",
+      "title": "城乡居民最低生活保障办事指南",
+      "version": "1.0",
+      "chunks": 7
+    }
+  ],
+  "governance_checks": {
+    "rejects_without_replay": true,
+    "rejects_without_replay_error": "Passing replay required",
+    "rejects_non_human_actor": true,
+    "rejects_non_human_actor_error": "Explicit human reviewer required"
+  },
+  "skill_definition": {
+    "_id": "skill_dept_cgzfj_emergency_seed",
+    "name": "城市运行与气象应急响应",
+    "dept_id": "dept_cgzfj",
+    "scope": "department",
+    "trigger": {
+      "intent_patterns": [
+        "暴雨",
+        "台风",
+        "防汛",
+        "道路积水",
+        "极端天气",
+        "应急"
+      ],
+      "entities_required": [
+        "matter"
+      ],
+      "confidence_threshold": 0.75
+    },
+    "action": {
+      "type": "workflow",
+      "steps": [
+        {
+          "step": 1,
+          "action": "extract_entity",
+          "params": {
+            "entity": "matter"
+          }
+        },
+        {
+          "step": 2,
+          "action": "retrieve",
+          "params": {
+            "query": "{matter} 预警 避险 排水 应急处置",
+            "top_k": 8
+          }
+        },
+        {
+          "step": 3,
+          "action": "generate",
+          "params": {
+            "template": "风险-行动-求助清单"
+          }
+        }
+      ]
+    },
+    "approved_version": 2,
+    "rolled_back_to_version": 3
+  },
+  "before_baseline": {
+    "trace_id": "trace_before_v1_baseline_sess_before",
+    "label": "before_v1_baseline",
+    "query": "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+    "dept_scope": [
+      "dept_cgzfj"
+    ],
+    "matched_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed"
+    ],
+    "treatment_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed"
+    ],
+    "strategy_execution_ids": [
+      "strategy_exec_f068e02b6d1d42e7b671c5ad682c1abd"
+    ],
+    "executed_queries": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？"
+    ],
+    "effective_top_k": 5,
+    "instructions": [
+      "答案至少覆盖风险影响、避险行动和求助渠道三个维度，并为关键行动附来源。"
+    ],
+    "returned_evidence_count": 5,
+    "emergency_relevant_chunk_count": 2,
+    "returned_chunk_ids": [
+      "32763109e0824b718359df4479bc5e11:6",
+      "32763109e0824b718359df4479bc5e11:2",
+      "32763109e0824b718359df4479bc5e11:7",
+      "32763109e0824b718359df4479bc5e11:5",
+      "32763109e0824b718359df4479bc5e11:8"
+    ],
+    "latency_ms": 34.301,
+    "hits": [
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:6",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 6,
+        "score": 14.415084,
+        "snippet": "第二十三条 排水主管部门应当结合排水户分类情况,通过“双随机、一公开”方式,对排水户的排水行为进行监督。\n第四章 设施运维与保护\n第二十四条 排水与污水处理设施实行市、区分级管理。市级排水主管部门负责市管道路排水管网及附属设施运维管理工作;属地排水主管部门负责区管道路排水管网及附属设施运维管理工作;特许经营项目由实施机构根据特许经营协议约定运维管理。\n第二十五条 城市排水与污水处理设施按照下列规定确定维护运营单位:\n(一)已办理移交手续的,由排水主管部门依法确定的运维单位负责"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:2",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 2,
+        "score": 11.448346,
+        "snippet": "第八条 排水主管部门应当会同本级自然资源和规划等部门编制本辖区内的排水专项规划,明确排水标准、排水模式、排水量,排水设施规模、布局和建设时序,城市排水防涝目标、要求和防治措施,各类用地的年径流总量控制指标,污水、污泥处理和利用,雨水收集利用等内容,报经本级人民政府批准后组织实施,并报上一级人民政府排水主管部门备案。\n第九条 排水主管部门应当依据排水专项规划,按照防治城市内涝优先和适度超前的原则,编制城市市政排水设施建设计划并组织实施。现有城市市政排水设施未达到标准或者不能满足"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:7",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 7,
+        "score": 10.702438,
+        "snippet": "第二十七条 排水户因发生事故或者其他突发事件,排放的污水可能危及排水与污水处理设施安全运行的,应当立即采取措施消除危害,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n城市排水与污水处理安全事故或者突发事件发生后,设施维护运营单位应当立即启动应急预案,采取防护措施,组织抢修,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n第二十八条 城市污水处理设施维护运营单位不得擅自停运城市污水处理设施,因检修等原因需要停运或者部分停运城市污水处理设施的,应当在九十个工作日"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:5",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 5,
+        "score": 10.314778,
+        "snippet": "第十九条 城市市政排水设施覆盖范围内的排水户应当按照有关规定,将污水排入城市市政排水设施。\n在雨水、污水分流排放的地区,不得将污水排入雨水管网。\n工程建设疏干排水应当优先利用和补给水体。\n第二十条 在城市市政排水管网未覆盖地区,排水户应当按规划自建污水处理设施或者自建排水管网接入城市市政排水设施,不得私自排放。\n自建排水设施应符合国家和地方相关标准,工矿企业、工业及其他各类园区污水处理厂、城市污水处理厂入河排污口的设置依法依规报生态环境部门审核。自建排水设施与城市市政排水设施"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:8",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 8,
+        "score": 10.065125,
+        "snippet": "第三十条 在城市排水与污水处理设施的保护范围内进行可能影响城市排水与污水处理设施安全的各类工程建设时,建设单位应当组织施工单位与设施维护运营单位签订保护协议。\n建设单位在施工前应当做好城市排水与污水处理设施的测量和物探,与施工单位、设施维护运营单位共同制定设施保护方案和临时排水方案,并采取相应的安全保护措施;施工活动对城市排水与污水处理设施安全影响较大的,建设单位应当组织专家对设施保护方案和临时排水方案进行论证;施工时应当做好设施保护和动态监测,造成城市市政排水设施损毁的,应"
+      }
+    ]
+  },
+  "after_skill_enabled": {
+    "trace_id": "trace_after_v2_skill_enabled_sess_after",
+    "label": "after_v2_skill_enabled",
+    "query": "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+    "dept_scope": [
+      "dept_cgzfj"
+    ],
+    "matched_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed"
+    ],
+    "treatment_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed"
+    ],
+    "strategy_execution_ids": [
+      "strategy_exec_c3d15a75e2f940c284d2be9d8d0de98d"
+    ],
+    "executed_queries": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？ 预警 避险 排水 应急处置"
+    ],
+    "effective_top_k": 8,
+    "instructions": [
+      "使用输出模板：风险-行动-求助清单",
+      "答案至少覆盖风险影响、避险行动和求助渠道三个维度，并为关键行动附来源。"
+    ],
+    "returned_evidence_count": 8,
+    "emergency_relevant_chunk_count": 2,
+    "returned_chunk_ids": [
+      "32763109e0824b718359df4479bc5e11:6",
+      "32763109e0824b718359df4479bc5e11:7",
+      "32763109e0824b718359df4479bc5e11:2",
+      "32763109e0824b718359df4479bc5e11:8",
+      "32763109e0824b718359df4479bc5e11:5",
+      "32763109e0824b718359df4479bc5e11:3",
+      "32763109e0824b718359df4479bc5e11:4",
+      "32763109e0824b718359df4479bc5e11:0"
+    ],
+    "latency_ms": 59.338,
+    "hits": [
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:6",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 6,
+        "score": 18.479785,
+        "snippet": "第二十三条 排水主管部门应当结合排水户分类情况,通过“双随机、一公开”方式,对排水户的排水行为进行监督。\n第四章 设施运维与保护\n第二十四条 排水与污水处理设施实行市、区分级管理。市级排水主管部门负责市管道路排水管网及附属设施运维管理工作;属地排水主管部门负责区管道路排水管网及附属设施运维管理工作;特许经营项目由实施机构根据特许经营协议约定运维管理。\n第二十五条 城市排水与污水处理设施按照下列规定确定维护运营单位:\n(一)已办理移交手续的,由排水主管部门依法确定的运维单位负责"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:7",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 7,
+        "score": 16.789645,
+        "snippet": "第二十七条 排水户因发生事故或者其他突发事件,排放的污水可能危及排水与污水处理设施安全运行的,应当立即采取措施消除危害,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n城市排水与污水处理安全事故或者突发事件发生后,设施维护运营单位应当立即启动应急预案,采取防护措施,组织抢修,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n第二十八条 城市污水处理设施维护运营单位不得擅自停运城市污水处理设施,因检修等原因需要停运或者部分停运城市污水处理设施的,应当在九十个工作日"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:2",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 2,
+        "score": 15.524415,
+        "snippet": "第八条 排水主管部门应当会同本级自然资源和规划等部门编制本辖区内的排水专项规划,明确排水标准、排水模式、排水量,排水设施规模、布局和建设时序,城市排水防涝目标、要求和防治措施,各类用地的年径流总量控制指标,污水、污泥处理和利用,雨水收集利用等内容,报经本级人民政府批准后组织实施,并报上一级人民政府排水主管部门备案。\n第九条 排水主管部门应当依据排水专项规划,按照防治城市内涝优先和适度超前的原则,编制城市市政排水设施建设计划并组织实施。现有城市市政排水设施未达到标准或者不能满足"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:8",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 8,
+        "score": 15.156302,
+        "snippet": "第三十条 在城市排水与污水处理设施的保护范围内进行可能影响城市排水与污水处理设施安全的各类工程建设时,建设单位应当组织施工单位与设施维护运营单位签订保护协议。\n建设单位在施工前应当做好城市排水与污水处理设施的测量和物探,与施工单位、设施维护运营单位共同制定设施保护方案和临时排水方案,并采取相应的安全保护措施;施工活动对城市排水与污水处理设施安全影响较大的,建设单位应当组织专家对设施保护方案和临时排水方案进行论证;施工时应当做好设施保护和动态监测,造成城市市政排水设施损毁的,应"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:5",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 5,
+        "score": 14.604178,
+        "snippet": "第十九条 城市市政排水设施覆盖范围内的排水户应当按照有关规定,将污水排入城市市政排水设施。\n在雨水、污水分流排放的地区,不得将污水排入雨水管网。\n工程建设疏干排水应当优先利用和补给水体。\n第二十条 在城市市政排水管网未覆盖地区,排水户应当按规划自建污水处理设施或者自建排水管网接入城市市政排水设施,不得私自排放。\n自建排水设施应符合国家和地方相关标准,工矿企业、工业及其他各类园区污水处理厂、城市污水处理厂入河排污口的设置依法依规报生态环境部门审核。自建排水设施与城市市政排水设施"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:3",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 3,
+        "score": 14.185929,
+        "snippet": "第十一条 城市排水专项规划范围内的城市排水与污水处理设施建设项目以及需要与城市排水与污水处理设施相连接的新建、改建、扩建建设工程,自然资源和规划主管部门在依法核发建设用地规划许可证时,应当征求排水主管部门的意见,市级排水主管部门负责对工程建设项目配套排水设施设计方案进行审查。\n新建、改建、扩建排水设施的设计,应当遵守排水规划和相关规范标准,并且符合保护周围建筑物、构筑物等相关设施的技术要求。\n建设单位应当按照排水设计方案建设连接管网等设施;未建设连接管网等设施的,不得投入使用"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:4",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 4,
+        "score": 12.639823,
+        "snippet": "第十五条 建设单位应当在排水管道投入使用前按照全市统一的排水管线数据入库标准进行竣工测量。\n前款规定的测量费用纳入相应主体工程投资。\n第十六条 城市排水与污水处理设施建设工程竣工后,建设单位应当依法组织竣工验收;未经竣工验收或者竣工验收不合格的,不得投入使用。\n验收合格的,建设单位应当自竣工验收合格之日起十五日内,按照规定将竣工资料报市级排水主管部门备案,并同步将符合芜湖市城市地下综合管线信息系统质量要求的管线竣工测量资料报送市城市管理部门。\n第三章 排水管理\n第十七条 从事"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:0",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 0,
+        "score": 12.395338,
+        "snippet": "芜湖市人民政府办公室关于印发芜湖市城市\n排水与污水处理管理办法的通知\n芜政办〔2024〕7号\n各县市区人民政府,皖江江北新兴产业集中区、经济技术开发区、高新技术产业开发区、三山经济开发区管委会,市各有关单位:\n《芜湖市城市排水与污水处理管理办法》已经2024年5月13日市政府第68次常务会议审议通过,现印发给你们,请认真贯彻执行。\n芜湖市人民政府办公室\n2024年5月31日\n(此件公开发布)\n芜湖市城市排水与污水处理管理办法\n第一章 总 则\n第一条 为了加强对城市排水与污水处"
+      }
+    ]
+  },
+  "negative_control": {
+    "trace_id": "trace_negative_control_no_trigger_sess_negative",
+    "label": "negative_control_no_trigger",
+    "query": "芜湖市居住证申领需要几个工作日，收不收费？",
+    "dept_scope": [
+      "dept_gaj"
+    ],
+    "matched_skill_ids": [],
+    "treatment_skill_ids": [],
+    "strategy_execution_ids": [],
+    "executed_queries": [
+      "芜湖市居住证申领需要几个工作日，收不收费？"
+    ],
+    "effective_top_k": 5,
+    "instructions": [],
+    "returned_evidence_count": 5,
+    "emergency_relevant_chunk_count": 0,
+    "returned_chunk_ids": [
+      "77bae5e2920c4c1e8039e77bcb493375:1",
+      "77bae5e2920c4c1e8039e77bcb493375:4",
+      "77bae5e2920c4c1e8039e77bcb493375:6",
+      "77bae5e2920c4c1e8039e77bcb493375:0",
+      "77bae5e2920c4c1e8039e77bcb493375:2"
+    ],
+    "latency_ms": 4.619,
+    "hits": [
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:1",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 1,
+        "score": 12.195348,
+        "snippet": "公民离开常住户口所在地,到其他市、县居住半年以上,或者符合有合法稳定就业、合法稳定住所、连续就读条件之一的,可以在居住地申领居住证。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:4",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 4,
+        "score": 7.083711,
+        "snippet": "1. 本人居民身份证或者《居民户口簿》。\n2. 本人近期相片。受理单位可以从人口信息管理系统导入申领人近期相片的,申领人无需提交相片。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:6",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 6,
+        "score": 5.791729,
+        "snippet": "办理时限为5个工作日,免费。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:0",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 0,
+        "score": 2.436133,
+        "snippet": "来源:芜湖市政务公开平台\n原文:https://weda.wuhu.gov.cn/openness/public/6596841/33815851.html\n发布日期:2026-05-19"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:2",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 2,
+        "score": 0.037268,
+        "snippet": "居住地公安派出所。"
+      }
+    ]
+  },
+  "cross_dept_isolation": {
+    "trace_id": "trace_cross_dept_isolation_sess_cross_dept",
+    "label": "cross_dept_isolation",
+    "query": "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+    "dept_scope": [
+      "dept_gaj"
+    ],
+    "matched_skill_ids": [],
+    "treatment_skill_ids": [],
+    "strategy_execution_ids": [],
+    "executed_queries": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？"
+    ],
+    "effective_top_k": 5,
+    "instructions": [],
+    "returned_evidence_count": 5,
+    "emergency_relevant_chunk_count": 0,
+    "returned_chunk_ids": [
+      "77bae5e2920c4c1e8039e77bcb493375:4",
+      "77bae5e2920c4c1e8039e77bcb493375:1",
+      "77bae5e2920c4c1e8039e77bcb493375:5",
+      "77bae5e2920c4c1e8039e77bcb493375:3",
+      "77bae5e2920c4c1e8039e77bcb493375:0"
+    ],
+    "latency_ms": 8.921,
+    "hits": [
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:4",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 4,
+        "score": 0.117234,
+        "snippet": "1. 本人居民身份证或者《居民户口簿》。\n2. 本人近期相片。受理单位可以从人口信息管理系统导入申领人近期相片的,申领人无需提交相片。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:1",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 1,
+        "score": 0.030504,
+        "snippet": "公民离开常住户口所在地,到其他市、县居住半年以上,或者符合有合法稳定就业、合法稳定住所、连续就读条件之一的,可以在居住地申领居住证。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:5",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 5,
+        "score": 0.027754,
+        "snippet": "1. 以合法稳定就业为由:工商营业执照、劳动合同、用人单位出具的劳动关系证明,或者其他能够证明有合法稳定就业的材料原件或者复印件。\n2. 以合法稳定住所为由:网签备案的房屋租赁合同、购房合同、房屋产权证,房屋出租人、用人单位、就读学校、科研机构出具的住宿证明,或者其他能够证明有合法稳定住所的材料。\n3. 以连续就读为由:学生证,或者就读学校、科研机构出具的能够证明连续就读的材料原件或者复印件。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:3",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 3,
+        "score": 0.022451,
+        "snippet": "申请、受理、审核、审批、制证、发放。"
+      },
+      {
+        "chunk_id": "77bae5e2920c4c1e8039e77bcb493375:0",
+        "doc_id": "77bae5e2920c4c1e8039e77bcb493375",
+        "doc_title": "居住证申领签注及变更登记办理指南",
+        "dept_id": "dept_gaj",
+        "version": "1.0",
+        "chunk_index": 0,
+        "score": -0.041871,
+        "snippet": "来源:芜湖市政务公开平台\n原文:https://weda.wuhu.gov.cn/openness/public/6596841/33815851.html\n发布日期:2026-05-19"
+      }
+    ]
+  },
+  "after_rollback": {
+    "trace_id": "trace_after_rollback_to_v1_sess_rollback",
+    "label": "after_rollback_to_v1",
+    "query": "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+    "dept_scope": [
+      "dept_cgzfj"
+    ],
+    "matched_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed_rollback_66412153"
+    ],
+    "treatment_skill_ids": [
+      "skill_dept_cgzfj_emergency_seed_rollback_66412153"
+    ],
+    "strategy_execution_ids": [
+      "strategy_exec_dbb04c35fcc84d5bb450a65b6e42c73f"
+    ],
+    "executed_queries": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？"
+    ],
+    "effective_top_k": 5,
+    "instructions": [
+      "答案至少覆盖风险影响、避险行动和求助渠道三个维度，并为关键行动附来源。"
+    ],
+    "returned_evidence_count": 5,
+    "emergency_relevant_chunk_count": 2,
+    "returned_chunk_ids": [
+      "32763109e0824b718359df4479bc5e11:6",
+      "32763109e0824b718359df4479bc5e11:2",
+      "32763109e0824b718359df4479bc5e11:7",
+      "32763109e0824b718359df4479bc5e11:5",
+      "32763109e0824b718359df4479bc5e11:8"
+    ],
+    "latency_ms": 21.95,
+    "hits": [
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:6",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 6,
+        "score": 14.415084,
+        "snippet": "第二十三条 排水主管部门应当结合排水户分类情况,通过“双随机、一公开”方式,对排水户的排水行为进行监督。\n第四章 设施运维与保护\n第二十四条 排水与污水处理设施实行市、区分级管理。市级排水主管部门负责市管道路排水管网及附属设施运维管理工作;属地排水主管部门负责区管道路排水管网及附属设施运维管理工作;特许经营项目由实施机构根据特许经营协议约定运维管理。\n第二十五条 城市排水与污水处理设施按照下列规定确定维护运营单位:\n(一)已办理移交手续的,由排水主管部门依法确定的运维单位负责"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:2",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 2,
+        "score": 11.448346,
+        "snippet": "第八条 排水主管部门应当会同本级自然资源和规划等部门编制本辖区内的排水专项规划,明确排水标准、排水模式、排水量,排水设施规模、布局和建设时序,城市排水防涝目标、要求和防治措施,各类用地的年径流总量控制指标,污水、污泥处理和利用,雨水收集利用等内容,报经本级人民政府批准后组织实施,并报上一级人民政府排水主管部门备案。\n第九条 排水主管部门应当依据排水专项规划,按照防治城市内涝优先和适度超前的原则,编制城市市政排水设施建设计划并组织实施。现有城市市政排水设施未达到标准或者不能满足"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:7",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 7,
+        "score": 10.702438,
+        "snippet": "第二十七条 排水户因发生事故或者其他突发事件,排放的污水可能危及排水与污水处理设施安全运行的,应当立即采取措施消除危害,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n城市排水与污水处理安全事故或者突发事件发生后,设施维护运营单位应当立即启动应急预案,采取防护措施,组织抢修,并及时向排水主管部门和生态环境主管部门等有关部门报告。\n第二十八条 城市污水处理设施维护运营单位不得擅自停运城市污水处理设施,因检修等原因需要停运或者部分停运城市污水处理设施的,应当在九十个工作日"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:5",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 5,
+        "score": 10.314778,
+        "snippet": "第十九条 城市市政排水设施覆盖范围内的排水户应当按照有关规定,将污水排入城市市政排水设施。\n在雨水、污水分流排放的地区,不得将污水排入雨水管网。\n工程建设疏干排水应当优先利用和补给水体。\n第二十条 在城市市政排水管网未覆盖地区,排水户应当按规划自建污水处理设施或者自建排水管网接入城市市政排水设施,不得私自排放。\n自建排水设施应符合国家和地方相关标准,工矿企业、工业及其他各类园区污水处理厂、城市污水处理厂入河排污口的设置依法依规报生态环境部门审核。自建排水设施与城市市政排水设施"
+      },
+      {
+        "chunk_id": "32763109e0824b718359df4479bc5e11:8",
+        "doc_id": "32763109e0824b718359df4479bc5e11",
+        "doc_title": "芜湖市城市排水与污水处理管理办法",
+        "dept_id": "dept_cgzfj",
+        "version": "1.0",
+        "chunk_index": 8,
+        "score": 10.065125,
+        "snippet": "第三十条 在城市排水与污水处理设施的保护范围内进行可能影响城市排水与污水处理设施安全的各类工程建设时,建设单位应当组织施工单位与设施维护运营单位签订保护协议。\n建设单位在施工前应当做好城市排水与污水处理设施的测量和物探,与施工单位、设施维护运营单位共同制定设施保护方案和临时排水方案,并采取相应的安全保护措施;施工活动对城市排水与污水处理设施安全影响较大的,建设单位应当组织专家对设施保护方案和临时排水方案进行论证;施工时应当做好设施保护和动态监测,造成城市市政排水设施损毁的,应"
+      }
+    ]
+  },
+  "diff_summary": {
+    "queries_before": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？"
+    ],
+    "queries_after": [
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？",
+      "下暴雨导致小区门口道路积水倒灌，市政排水部门怎么应急处置？ 预警 避险 排水 应急处置"
+    ],
+    "top_k_before": 5,
+    "top_k_after": 8,
+    "evidence_count_before": 5,
+    "evidence_count_after": 8,
+    "emergency_relevant_chunks_before": 2,
+    "emergency_relevant_chunks_after": 2,
+    "newly_surfaced_chunk_ids": [
+      "32763109e0824b718359df4479bc5e11:3",
+      "32763109e0824b718359df4479bc5e11:4",
+      "32763109e0824b718359df4479bc5e11:0"
+    ],
+    "negative_control_triggered": false,
+    "cross_dept_triggered": false,
+    "rollback_restored_exact_baseline": true
+  }
+}
