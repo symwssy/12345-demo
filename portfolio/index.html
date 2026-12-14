@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>12345 政务热线智能工单 Agent — AI 产品经理作品集与 PRD V2.0</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  :root {
+    --teal: #0f3d36;
+    --teal-mid: #0b7665;
+    --teal-soft: #eaf5f2;
+    --gold: #b88428;
+    --gold-bg: #fdf6e6;
+    --ink: #132520;
+    --muted: #536862;
+    --line: #d6e3df;
+    --red: #a93b39;
+    --red-bg: #fdf0ef;
+    --green: #1d6f51;
+    --green-bg: #e5f5ee;
+    --blue: #245c8a;
+    --blue-bg: #ebf3fa;
+  }
+  body {
+    margin: 0;
+    background: #d8e3df;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    margin: 18px auto;
+    padding: 24px 40px 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 34px rgba(15, 45, 38, 0.14);
+    break-after: page;
+  }
+  .slide:last-child { break-after: auto; }
+  .slide.cover {
+    background: linear-gradient(128deg, #0c2b26 0%, #12463d 58%, #0e352e 100%);
+    color: #eef7f4;
+    padding: 40px 54px 28px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--line);
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+    flex: none;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--teal-mid);
+    text-transform: uppercase;
+  }
+  .page-num {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--teal-soft);
+    padding: 2.5px 10px;
+    border-radius: 999px;
+  }
+  h1.title {
+    margin: 0 0 4px;
+    font-size: 24px;
+    line-height: 1.24;
+    color: var(--ink);
+  }
+  .subtitle {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 11px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-62-38 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; }
+  .grid-55-45 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+  .card {
+    background: #fbfdfc;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .card.tint { background: var(--teal-soft); border-color: #c2dfd7; }
+  .card.warn { background: var(--gold-bg); border-color: #ebd39a; }
+  .card.danger { background: var(--red-bg); border-color: #ebc2c0; }
+  .card.diagram { background: #ffffff; border: 1px solid #cadad5; padding: 9px 11px; }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card p, .card li {
+    margin: 0 0 4px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #253b35;
+  }
+  .card ul { margin: 0; padding-left: 15px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 5.5px 8px;
+    border-bottom: 1px solid #e4eeea;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.38;
+  }
+  th {
+    background: #edf5f2;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 10.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-pass { background: var(--green-bg); color: var(--green); }
+  .b-warn { background: var(--gold-bg); color: #8c6014; }
+  .b-block { background: var(--red-bg); color: var(--red); }
+  .b-teal { background: var(--teal-soft); color: var(--teal-mid); }
+  .b-blue { background: var(--blue-bg); color: var(--blue); }
+  .shot-box {
+    background: #f5f9f7;
+    border: 1px solid #cadbd5;
+    border-radius: 10px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+  }
+  .shot-wrap { position: relative; }
+  .shot-wrap img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #d5e2dd;
+    display: block;
+    object-fit: cover;
+    object-position: top;
+  }
+  .pin {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #c93b38;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .shot-cap {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .shot-cap b { color: var(--teal); }
+  .metric-big {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.1;
+  }
+  .metric-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .foot {
+    margin-top: auto;
+    padding-top: 7px;
+    border-top: 1px solid #e7efec;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #6b807a;
+    flex: none;
+  }
+  .cover .foot { border-top-color: rgba(255,255,255,0.14); color: #96b8af; }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232, 202, 141, 0.14);
+    border: 1px solid rgba(232, 202, 141, 0.42);
+    color: #f1d392;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    width: fit-content;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.18;
+    margin: 18px 0 10px;
+    color: #ffffff;
+  }
+  .cover .lead {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cce3dc;
+    max-width: 960px;
+    margin: 0 0 22px;
+  }
+  .cover-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(186, 224, 214, 0.18);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .cover-card span {
+    display: block;
+    font-size: 10.5px;
+    color: #f0cf87;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+  }
+  .cover-card b { display: block; font-size: 14px; color: #fff; margin-bottom: 5px; }
+  .cover-card p { margin: 0; font-size: 11.5px; line-height: 1.48; color: #b7d3cb; }
+  .toc-bar {
+    margin-top: 18px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(186,224,214,0.16);
+    border-radius: 10px;
+    padding: 11px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 14px;
+    font-size: 11px;
+    color: #d3e8e2;
+  }
+  .toc-bar b { color: #f0cf87; margin-right: 5px; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 10px; }
+  @media print {
+    body { background: #ffffff; }
+    .slide { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 01: COVER ==================== -->
+<section class="slide cover">
+  <div class="cover-badge">AI 产品经理作品集 &amp; 完整 PRD · V2.0 图谱完备版 · 2026.12</div>
+  <h1>12345 政务热线智能工单 Agent</h1>
+  <p class="lead">面向热线坐席与审核人员，提供从群众口语诉求到<strong>可编辑、可核验、可转派</strong>工单草案的 AI 辅助工作台；通过<strong>四层系统架构、跨角色泳道流、四套 UML 交互时序图与确定性工程护栏</strong>，完整呈现政务高敏感场景的 AI 产品设计与实机验收。</p>
+
+  <div class="cover-cards">
+    <div class="cover-card">
+      <span>01 · 智能立单</span>
+      <b>结构化草稿与缺项提醒</b>
+      <p>锁定不可变原文，提取要素、分类与承办单位；模型离线降级显式标「未评估」，拒绝误导性 0%。</p>
+    </div>
+    <div class="cover-card">
+      <span>02 · 可信答复</span>
+      <b>政策溯源与防幻觉护栏</b>
+      <p>入库芜湖公开政策，经资格校验核查 active/有效期/部门权限；证据不足强制转人工复核。</p>
+    </div>
+    <div class="cover-card">
+      <span>03 · 人机协同</span>
+      <b>权限、状态机与并发控制</b>
+      <p>三态严格状态机 + RBAC 越权拦截 + CAS 乐观锁 + HTTP 幂等创建 + 确认字段防覆写。</p>
+    </div>
+    <div class="cover-card">
+      <span>04 · 持续进化</span>
+      <b>受控 Skill 治理与复盘</b>
+      <p>离线回放门禁 + 人工审批 + 灰度分桶 + 一键回滚；保留负向实验，用数据界定适用边界。</p>
+    </div>
+  </div>
+
+  <div class="toc-bar">
+    <div><b>P02–04</b>背景痛点 · 旅程 · 选型</div>
+    <div><b>P05–06</b>系统架构 · 跨角色泳道图</div>
+    <div><b>P07–08</b>立单时序图 · 返工/CAS时序图</div>
+    <div><b>P09–10</b>状态机/ER模型 · RAG时序图</div>
+    <div><b>P11–12</b>三角色实机标注截图</div>
+    <div><b>P13</b>Skill治理时序 · Bad Case复盘</div>
+    <div><b>P14</b>分层评测 · 验收 · Roadmap</div>
+    <div><b>基线</b>043452b · pytest 177 passed</div>
+  </div>
+
+  <div class="foot">
+    <span>个人独立项目（2026 芜湖「鸠兹听澜」赛题驱动）｜ 在线体验：symwssy.github.io/12345-demo ｜ 严守实测/假设/未复现三分口径</span>
+    <span>01 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 02: BACKGROUND & MVP SCOPE ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">01 · 项目立项、业务痛点与 MVP 范围界定</span>
+    <span class="page-num">02 / 14</span>
+  </div>
+  <h1 class="title">政务高敏感场景立项：先画清楚「边界红线」，再定义 AI 提效点</h1>
+  <p class="subtitle">参考 2026 长三角（芜湖）「鸠兹听澜——12345 热线工单智能生成与转派辅助智能体」公开赛题整理，不代表真实政府委托采购或线上生产部署。</p>
+
+  <div class="content">
+    <div class="grid-62-38">
+      <div class="card">
+        <h3>核心业务问题假设与验证框架 <span class="badge b-warn">待真实业务验证</span></h3>
+        <table>
+          <thead><tr><th style="width:30%">业务痛点假设</th><th style="width:30%">产品设计目标</th><th>可落地验证方法</th></tr></thead>
+          <tbody>
+            <tr><td>口语诉求长且杂，时间/地点/对象易漏填</td><td>一键生成结构化草案并显式标出缺失项</td><td>同批案例人工填单 vs AI 辅助填单耗时与完整率对照</td></tr>
+            <tr><td>事项分类层级多、跨部门职责交叉易错派</td><td>提供候选分类、主推荐部门及判定依据</td><td>标注标准分类与可接受承办单位集合评测 Top-1/Top-K</td></tr>
+            <tr><td>政策文件分散，版本有效期与属地口径复杂</td><td>输出附原文切片与版本的参考答复建议</td><td>逐条核对有效条款引用率，剔除废止/异地口径</td></tr>
+            <tr><td>大模型幻觉与错答在政务场景容错率极低</td><td>用确定性规则与人工确认兜底输出安全</td><td>越权(403)、并发(409)、篡改(400)、过期政策专项测试</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card diagram">
+        <h3>MVP 范围圈定图（做 vs 不做）</h3>
+        <svg viewBox="0 0 430 232" style="width:100%;height:224px;">
+          <rect x="6" y="6" width="418" height="220" rx="14" fill="#fdf0ef" stroke="#e4b5b3" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="20" y="26" font-size="11" font-weight="700" fill="#a93b39">明确不做（Non-Scope / 风险红线）</text>
+          <text x="20" y="45" font-size="10" fill="#7c3331">× 不重建电话呼叫系统（ASR 留后续接口） · × 不自动对外正式答复</text>
+          <text x="20" y="60" font-size="10" fill="#7c3331">× 不自动实际派单至政务专网 · × 不虚构政府上线或办理结果</text>
+
+          <rect x="20" y="72" width="390" height="142" rx="12" fill="#eaf5f2" stroke="#0b7665" stroke-width="1.8"/>
+          <text x="34" y="92" font-size="11.5" font-weight="700" fill="#0f3d36">MVP 核心交付圈（In-Scope · 已实现并验证）</text>
+          <rect x="34" y="102" width="174" height="44" rx="8" fill="#ffffff" stroke="#a6d2c7"/>
+          <text x="121" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">1. 智能立单辅助</text>
+          <text x="121" y="137" text-anchor="middle" font-size="9.5" fill="#536862">原文锁定 · 要素抽取 · 缺项提示</text>
+
+          <rect x="220" y="102" width="176" height="44" rx="8" fill="#ffffff" stroke="#a6d2c7"/>
+          <text x="308" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">2. 可信政策溯源</text>
+          <text x="308" y="137" text-anchor="middle" font-size="9.5" fill="#536862">有效政策检索 · 引用校验 · 转草稿</text>
+
+          <rect x="34" y="156" width="174" height="46" rx="8" fill="#ffffff" stroke="#a6d2c7"/>
+          <text x="121" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">3. 人机协同与风控</text>
+          <text x="121" y="191" text-anchor="middle" font-size="9.5" fill="#536862">三角色RBAC · 审核退回 · CAS/幂等</text>
+
+          <rect x="220" y="156" width="176" height="46" rx="8" fill="#fdf6e6" stroke="#dfc17a"/>
+          <text x="308" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#8c6014">4. 受控演进原型</text>
+          <text x="308" y="191" text-anchor="middle" font-size="9.5" fill="#705216">离线回放 · 审批发布 · 一键回滚</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card tint" style="padding:10px 14px;">
+      <p style="margin:0;"><strong>竞品方案概念定位（公开资料级，未实机测评）：</strong>中科汇联与思纳智等成熟政务方案强调语音转写与大而全工单流转；本个人 Demo 不追求大而全功能堆砌，而是验证<strong>「可核验政策依据 + 严格人工确认边界 + 可回滚策略治理」</strong>在 12345 热线中的最小产品闭环。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>来源参考：2026 芜湖鸠兹听澜赛题公开介绍 · 中科汇联/思纳智公开方案说明 · 本项目无真实市民隐私数据</span>
+    <span>02 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 03: USER PERSONAS & JOURNEY BLUEPRINT ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">02 · 目标用户画像与端到端业务旅程蓝图</span>
+    <span class="page-num">03 / 14</span>
+  </div>
+  <h1 class="title">5 阶段服务蓝图拆解：精准定位人工摩擦点与 AI 介入时机</h1>
+  <p class="subtitle">市民为最终受益者，本工作台直接服务热线内部三类岗位；以下旅程基于公开 12345 业务流程抽象（非实地调研观察）。</p>
+
+  <div class="content">
+    <div class="card diagram">
+      <h3>端到端 5 阶段用户旅程图（当前动作 → 风险痛点 → AI 产品机会）</h3>
+      <svg viewBox="0 0 1160 220" style="width:100%;height:212px;">
+        <defs>
+          <marker id="jarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+          </marker>
+        </defs>
+        <!-- Row labels -->
+        <text x="6" y="42" font-size="11" font-weight="700" fill="#0f3d36">阶段</text>
+        <text x="6" y="92" font-size="11" font-weight="700" fill="#245c8a">人工任务</text>
+        <text x="6" y="142" font-size="11" font-weight="700" fill="#a93b39">摩擦风险</text>
+        <text x="6" y="192" font-size="11" font-weight="700" fill="#1d6f51">AI 机会</text>
+
+        <!-- 5 columns -->
+        <!-- Col 1 -->
+        <g transform="translate(68,0)">
+          <rect x="0" y="16" width="196" height="36" rx="8" fill="#0f3d36"/><text x="98" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1. 诉求受理</text>
+          <line x1="196" y1="34" x2="218" y2="34" stroke="#0b7665" stroke-width="2" marker-end="url(#jarr)"/>
+          <rect x="0" y="64" width="196" height="42" rx="7" fill="#ebf3fa" stroke="#bcd5ea"/><text x="98" y="83" text-anchor="middle" font-size="10.5" fill="#1b3a54">阅读来电转写或线上文本</text><text x="98" y="98" text-anchor="middle" font-size="9.5" fill="#4f6c85">记录时间/地点/对象/诉求</text>
+          <rect x="0" y="114" width="196" height="42" rx="7" fill="#fdf0ef" stroke="#ebc2c0"/><text x="98" y="133" text-anchor="middle" font-size="10.5" fill="#8f2d2b">口语冗长歧义、信息残缺</text><text x="98" y="148" text-anchor="middle" font-size="9.5" fill="#a94b49">人工摘录易漏关键要素</text>
+          <rect x="0" y="164" width="196" height="44" rx="7" fill="#e5f5ee" stroke="#aad9c4"/><text x="98" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#175c43">原文锁定 + 要素抽取</text><text x="98" y="199" text-anchor="middle" font-size="9.5" fill="#2c6b53">缺失字段黄色条显式提醒</text>
+        </g>
+        <!-- Col 2 -->
+        <g transform="translate(288,0)">
+          <rect x="0" y="16" width="196" height="36" rx="8" fill="#0f3d36"/><text x="98" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2. 分类与路由</text>
+          <line x1="196" y1="34" x2="218" y2="34" stroke="#0b7665" stroke-width="2" marker-end="url(#jarr)"/>
+          <rect x="0" y="64" width="196" height="42" rx="7" fill="#ebf3fa" stroke="#bcd5ea"/><text x="98" y="83" text-anchor="middle" font-size="10.5" fill="#1b3a54">判定事项大类/细类</text><text x="98" y="98" text-anchor="middle" font-size="9.5" fill="#4f6c85">匹配牵头与协办单位</text>
+          <rect x="0" y="114" width="196" height="42" rx="7" fill="#fdf0ef" stroke="#ebc2c0"/><text x="98" y="133" text-anchor="middle" font-size="10.5" fill="#8f2d2b">多意图复合、职责交叉</text><text x="98" y="148" text-anchor="middle" font-size="9.5" fill="#a94b49">凭经验易错派导致退单</text>
+          <rect x="0" y="164" width="196" height="44" rx="7" fill="#e5f5ee" stroke="#aad9c4"/><text x="98" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#175c43">目录分类 + 单位推荐</text><text x="98" y="199" text-anchor="middle" font-size="9.5" fill="#2c6b53">给出推荐理由，支持人工改选</text>
+        </g>
+        <!-- Col 3 -->
+        <g transform="translate(508,0)">
+          <rect x="0" y="16" width="196" height="36" rx="8" fill="#0f3d36"/><text x="98" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3. 政策依据核查</text>
+          <line x1="196" y1="34" x2="218" y2="34" stroke="#0b7665" stroke-width="2" marker-end="url(#jarr)"/>
+          <rect x="0" y="64" width="196" height="42" rx="7" fill="#ebf3fa" stroke="#bcd5ea"/><text x="98" y="83" text-anchor="middle" font-size="10.5" fill="#1b3a54">翻查政策文件与办事指南</text><text x="98" y="98" text-anchor="middle" font-size="9.5" fill="#4f6c85">核对适用地区与有效期</text>
+          <rect x="0" y="114" width="196" height="42" rx="7" fill="#fdf0ef" stroke="#ebc2c0"/><text x="98" y="133" text-anchor="middle" font-size="10.5" fill="#8f2d2b">文件分散、同名跨区混淆</text><text x="98" y="148" text-anchor="middle" font-size="9.5" fill="#a94b49">误引过期政策风险极高</text>
+          <rect x="0" y="164" width="196" height="44" rx="7" fill="#e5f5ee" stroke="#aad9c4"/><text x="98" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#175c43">混合检索 + 资格校验</text><text x="98" y="199" text-anchor="middle" font-size="9.5" fill="#2c6b53">仅引 active 原文切片与版本</text>
+        </g>
+        <!-- Col 4 -->
+        <g transform="translate(728,0)">
+          <rect x="0" y="16" width="196" height="36" rx="8" fill="#0f3d36"/><text x="98" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4. 工单草稿撰写</text>
+          <line x1="196" y1="34" x2="218" y2="34" stroke="#0b7665" stroke-width="2" marker-end="url(#jarr)"/>
+          <rect x="0" y="64" width="196" height="42" rx="7" fill="#ebf3fa" stroke="#bcd5ea"/><text x="98" y="83" text-anchor="middle" font-size="10.5" fill="#1b3a54">总结标题、摘要与预回复</text><text x="98" y="98" text-anchor="middle" font-size="9.5" fill="#4f6c85">保存工单并交接待审</text>
+          <rect x="0" y="114" width="196" height="42" rx="7" fill="#fdf0ef" stroke="#ebc2c0"/><text x="98" y="133" text-anchor="middle" font-size="10.5" fill="#8f2d2b">重复手工录入、耗时久</text><text x="98" y="148" text-anchor="middle" font-size="9.5" fill="#a94b49">弱网重点击易产生重复单</text>
+          <rect x="0" y="164" width="196" height="44" rx="7" fill="#e5f5ee" stroke="#aad9c4"/><text x="98" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#175c43">可编辑草稿 + 幂等保存</text><text x="98" y="199" text-anchor="middle" font-size="9.5" fill="#2c6b53">支持政策问答一键带引用转单</text>
+        </g>
+        <!-- Col 5 -->
+        <g transform="translate(948,0)">
+          <rect x="0" y="16" width="204" height="36" rx="8" fill="#b88428"/><text x="102" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5. 人工审核与返工</text>
+          <rect x="0" y="64" width="204" height="42" rx="7" fill="#ebf3fa" stroke="#bcd5ea"/><text x="102" y="83" text-anchor="middle" font-size="10.5" fill="#1b3a54">核验事实、依据与分类</text><text x="102" y="98" text-anchor="middle" font-size="9.5" fill="#4f6c85">执行确认提交或退回修改</text>
+          <rect x="0" y="114" width="204" height="42" rx="7" fill="#fdf0ef" stroke="#ebc2c0"/><text x="102" y="133" text-anchor="middle" font-size="10.5" fill="#8f2d2b">多人并发覆写、返工丢修改</text><text x="102" y="148" text-anchor="middle" font-size="9.5" fill="#a94b49">原文被改动后难以追责</text>
+          <rect x="0" y="164" width="204" height="44" rx="7" fill="#fdf6e6" stroke="#dfc17a"/><text x="102" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8c6014">RBAC + CAS + 字段保护</text><text x="102" y="199" text-anchor="middle" font-size="9.5" fill="#705216">退回重分析不覆盖人工确认项</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <h3>热线坐席（核心用户） <span class="badge b-teal">operator</span></h3>
+        <p><strong>用户故事：</strong>作为坐席，我希望从原始诉求快速获得可编辑工单草案与缺失提醒，并在查完政策后一键转草稿，减少重复整理耗时。</p>
+      </div>
+      <div class="card">
+        <h3>审核/分派员（把关者） <span class="badge b-teal">reviewer</span></h3>
+        <p><strong>用户故事：</strong>作为审核员，我希望同屏对照不可变原文、草稿与政策切片，能一键退回返工或确认，防止错派与越权承诺。</p>
+      </div>
+      <div class="card">
+        <h3>业务/知识管理员 <span class="badge b-teal">admin</span></h3>
+        <p><strong>用户故事：</strong>作为管理员，我希望只发布经离线回放与人工审批的知识及 Skill 策略，出现负向波动时能一键回滚至历史版本。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>调研诚实声明：上述旅程与痛点来自公开政务热线流程抽象，有条件时应开展坐席/审核员实地访谈与耗时基线对照</span>
+    <span>03 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 04: PRIORITIZATION & ARCHITECTURE TRADEOFFS ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">03 · 需求优先级（R01–R07）与 AI 方案选型取舍</span>
+    <span class="page-num">04 / 14</span>
+  </div>
+  <h1 class="title">以「可控性优先」收敛 MVP，明确拒绝政务场景高风险黑盒方案</h1>
+  <p class="subtitle">权限隔离、有效依据与人工确认属于 P0 底线，绝不因追求自动化率而牺牲可审计性与安全性。</p>
+
+  <div class="content">
+    <div class="grid-55-45">
+      <div class="card">
+        <h3>需求池分级与实现状态（R01–R07）</h3>
+        <table>
+          <thead><tr><th>ID</th><th>核心需求</th><th>级别</th><th>当前验证状态</th></tr></thead>
+          <tbody>
+            <tr><td>R01</td><td>文本录入、要素抽取与缺项提示</td><td><span class="badge b-pass">P0</span></td><td>浏览器与单测通过</td></tr>
+            <tr><td>R02</td><td>工单草案生成与事项分类</td><td><span class="badge b-pass">P0</span></td><td>支持人工编辑与 diff 留痕</td></tr>
+            <tr><td>R03</td><td>部门推荐与有效政策检索</td><td><span class="badge b-pass">P0</span></td><td>入库真实芜湖政策实测召回</td></tr>
+            <tr><td>R04</td><td>回复建议与无依据保守护栏</td><td><span class="badge b-pass">P0</span></td><td>降级显式标「未评估/人工复核」</td></tr>
+            <tr><td>R05</td><td>保存、审核确认、退回与返工</td><td><span class="badge b-pass">P0</span></td><td>三角色浏览器 10/10 E2E 通过</td></tr>
+            <tr><td>R06</td><td>知识版本、审计与分层离线评测</td><td><span class="badge b-teal">P1</span></td><td>完成 L1/L2/L3 离线评测归档</td></tr>
+            <tr><td>R07</td><td>反馈归因、受控 Skill 与回滚</td><td><span class="badge b-warn">P2</span></td><td>执行器与治理 Trace 已验证</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card diagram">
+        <h3>需求价值 × 风险治理分层矩阵</h3>
+        <svg viewBox="0 0 460 218" style="width:100%;height:208px;">
+          <line x1="44" y1="190" x2="444" y2="190" stroke="#7d968e" stroke-width="1.5"/>
+          <line x1="44" y1="190" x2="44" y2="14" stroke="#7d968e" stroke-width="1.5"/>
+          <line x1="244" y1="14" x2="244" y2="190" stroke="#dbe6e2" stroke-dasharray="4 3"/>
+          <line x1="44" y1="102" x2="444" y2="102" stroke="#dbe6e2" stroke-dasharray="4 3"/>
+          <text x="440" y="206" text-anchor="end" font-size="10" fill="#536862">工程与治理复杂度 →</text>
+          <text x="12" y="24" font-size="10" fill="#536862">业务</text>
+          <text x="12" y="38" font-size="10" fill="#536862">价值</text>
+          <text x="12" y="52" font-size="10" fill="#536862">↑</text>
+
+          <!-- Q1: P0 -->
+          <rect x="52" y="20" width="184" height="76" rx="8" fill="#e5f5ee" opacity="0.65"/>
+          <text x="62" y="36" font-size="10.5" font-weight="700" fill="#1d6f51">P0 · 必做最小闭环</text>
+          <rect x="62" y="45" width="76" height="20" rx="5" fill="#1d6f51"/><text x="100" y="59" text-anchor="middle" font-size="9.5" fill="#fff">R01 要素抽取</text>
+          <rect x="146" y="45" width="80" height="20" rx="5" fill="#1d6f51"/><text x="186" y="59" text-anchor="middle" font-size="9.5" fill="#fff">R02/03 分类路由</text>
+          <rect x="62" y="70" width="164" height="20" rx="5" fill="#0f3d36"/><text x="144" y="84" text-anchor="middle" font-size="9.5" fill="#fff">R04/05 护栏 + 审核流转</text>
+
+          <!-- Q2: P1/P2 -->
+          <rect x="252" y="20" width="188" height="76" rx="8" fill="#eaf5f2" opacity="0.7"/>
+          <text x="262" y="36" font-size="10.5" font-weight="700" fill="#0b7665">P1/P2 · 治理与持续进化</text>
+          <rect x="262" y="45" width="168" height="20" rx="5" fill="#0b7665"/><text x="346" y="59" text-anchor="middle" font-size="9.5" fill="#fff">R06 知识版本 + 分层评测</text>
+          <rect x="262" y="70" width="168" height="20" rx="5" fill="#b88428"/><text x="346" y="84" text-anchor="middle" font-size="9.5" fill="#fff">R07 回放审批 + 受控 Skill</text>
+
+          <!-- Q3 -->
+          <rect x="52" y="108" width="184" height="74" rx="8" fill="#f6f9f8"/>
+          <text x="62" y="124" font-size="10.5" font-weight="700" fill="#536862">兜底与基线对照</text>
+          <text x="62" y="144" font-size="10" fill="#536862">• 关键词规则回退（无密钥可用）</text>
+          <text x="62" y="162" font-size="10" fill="#536862">• 离线 BM25 检索基线</text>
+
+          <!-- Q4: Reject -->
+          <rect x="252" y="108" width="188" height="74" rx="8" fill="#fdf0ef"/>
+          <text x="262" y="124" font-size="10.5" font-weight="700" fill="#a93b39">明确暂缓 / 拒绝</text>
+          <text x="262" y="144" font-size="10" fill="#8f2d2b">× 自由循环 Agent 自动派单</text>
+          <text x="262" y="162" font-size="10" fill="#8f2d2b">× 用户点踩自动改写线上策略</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>AI 架构方案多维对比与产品决策依据</h3>
+      <table>
+        <thead><tr><th style="width:20%">备选架构</th><th>口语理解</th><th>安全可控性</th><th>可审计性</th><th>成本延迟</th><th>产品决策与取舍理由</th></tr></thead>
+        <tbody>
+          <tr><td>传统规则 + 关键词</td><td>低</td><td>高</td><td>高</td><td>极低</td><td>保留作为无模型/超时时的确定性兜底与评测基线</td></tr>
+          <tr><td>单次 LLM + 基础 RAG</td><td>中</td><td>低（易绕过）</td><td>低</td><td>中</td><td>仅作对照基线，无法保障过期过滤与权限边界</td></tr>
+          <tr><td><strong>固定 Harness 编排 + 规则护栏</strong></td><td><strong>高</strong></td><td><strong>高（不可跳步）</strong></td><td><strong>高（全链路Trace）</strong></td><td><strong>可控</strong></td><td><strong>MVP 选型：</strong>平衡语义泛化与政务强监管需求，代价是配置维护成本更高</td></tr>
+          <tr><td>自由多 Agent + 自动学习发布</td><td>高</td><td>极低</td><td>低</td><td>高且波动</td><td><strong>明确拒绝：</strong>政务场景一次错答/误学习成本远高于效率收益</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>决策原则：把「确定性校验」交给代码，把「概率性理解」交给模型，把「最终责任」留给人工</span>
+    <span>04 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 05: 4-LAYER SYSTEM ARCHITECTURE ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">04 · 产品功能架构与四层系统拓扑图</span>
+    <span class="page-num">05 / 14</span>
+  </div>
+  <h1 class="title">四层解耦架构：独立政策事实平面 + 受控 Harness 编排 + 强确定性护栏</h1>
+  <p class="subtitle">记忆平面只辅助理解与持续学习；所有政策事实结论必须回查独立事实平面中的 active 文档与版本切片，严守事实边界。</p>
+
+  <div class="content">
+    <div class="card diagram" style="flex:1;display:flex;align-items:center;">
+      <svg viewBox="0 0 1160 475" style="width:100%;height:460px;">
+        <defs>
+          <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+          </marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b88428"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Presentation -->
+        <rect x="8" y="8" width="1144" height="84" rx="12" fill="#f3f8f6" stroke="#b9d4cc" stroke-width="1.5"/>
+        <rect x="8" y="8" width="132" height="84" rx="12" fill="#0f3d36"/>
+        <text x="74" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">表现层</text>
+        <text x="74" y="64" text-anchor="middle" font-size="10" fill="#a8cfc4">Next.js 15 工作台</text>
+
+        <rect x="158" y="20" width="224" height="60" rx="9" fill="#fff" stroke="#0b7665"/>
+        <text x="270" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d36">坐席工单工作台</text>
+        <text x="270" y="62" text-anchor="middle" font-size="10" fill="#536862">诉求录入 · 缺项提醒 · 草稿编辑保存</text>
+
+        <rect x="400" y="20" width="224" height="60" rx="9" fill="#fff" stroke="#0b7665"/>
+        <text x="512" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d36">可信政策问答工作台</text>
+        <text x="512" y="62" text-anchor="middle" font-size="10" fill="#536862">溯源引用 · 路由提示 · 一键转工单</text>
+
+        <rect x="642" y="20" width="234" height="60" rx="9" fill="#fdf6e6" stroke="#b88428"/>
+        <text x="759" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#8c6014">审核与返工工作台</text>
+        <text x="759" y="62" text-anchor="middle" font-size="10" fill="#705216">原文对照 · 退回/恢复草稿 · 终态确认</text>
+
+        <rect x="894" y="20" width="242" height="60" rx="9" fill="#ebf3fa" stroke="#245c8a"/>
+        <text x="1015" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#245c8a">运营管理与治理后台</text>
+        <text x="1015" y="62" text-anchor="middle" font-size="10" fill="#466885">态势总览 · 知识资产 · 进化Loop · 记忆</text>
+
+        <!-- Vertical Arrows L1 -> L2 -->
+        <line x1="270" y1="92" x2="270" y2="116" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="512" y1="92" x2="512" y2="116" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="759" y1="92" x2="759" y2="116" stroke="#b88428" stroke-width="1.8" marker-end="url(#ag)"/>
+        <line x1="1015" y1="92" x2="1015" y2="116" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+
+        <!-- Layer 2: Business & Deterministic Guardrails -->
+        <rect x="8" y="120" width="1144" height="90" rx="12" fill="#f9fbfa" stroke="#b9d4cc" stroke-width="1.5"/>
+        <rect x="8" y="120" width="132" height="90" rx="12" fill="#0b7665"/>
+        <text x="74" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">业务与护栏层</text>
+        <text x="74" y="177" text-anchor="middle" font-size="10" fill="#d5f2ea">FastAPI 确定性规则</text>
+
+        <rect x="158" y="132" width="224" height="66" rx="9" fill="#fff" stroke="#7fb3a6"/>
+        <text x="270" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3d36">鉴权与安全信任边界</text>
+        <text x="270" y="170" text-anchor="middle" font-size="9.5" fill="#536862">HttpOnly Cookie · CSRF Origin 校验</text>
+        <text x="270" y="185" text-anchor="middle" font-size="9.5" fill="#536862">服务端 Principal 推导部门作用域</text>
+
+        <rect x="400" y="132" width="234" height="66" rx="9" fill="#fff" stroke="#7fb3a6"/>
+        <text x="517" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3d36">工单领域服务 TicketAssistant</text>
+        <text x="517" y="170" text-anchor="middle" font-size="9.5" fill="#536862">三态严格状态机 · CAS 乐观锁 (409)</text>
+        <text x="517" y="185" text-anchor="middle" font-size="9.5" fill="#536862">Idempotency-Key · 原文不可变 (400)</text>
+
+        <rect x="652" y="132" width="224" height="66" rx="9" fill="#fff" stroke="#7fb3a6"/>
+        <text x="764" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3d36">知识入库 8 步 Pipeline</text>
+        <text x="764" y="170" text-anchor="middle" font-size="9.5" fill="#536862">解析→清洗→语义切片→元数据</text>
+        <text x="764" y="185" text-anchor="middle" font-size="9.5" fill="#536862">向量空间标识 · 冲突与版本链</text>
+
+        <rect x="894" y="132" width="242" height="66" rx="9" fill="#fdf6e6" stroke="#d9b466"/>
+        <text x="1015" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c6014">策略治理 StrategyGovernor</text>
+        <text x="1015" y="170" text-anchor="middle" font-size="9.5" fill="#705216">强制回放门禁 · 授权人工审批</text>
+        <text x="1015" y="185" text-anchor="middle" font-size="9.5" fill="#705216">不可变版本快照 · 一键回滚恢复</text>
+
+        <!-- Arrows L2 -> L3 -->
+        <line x1="517" y1="210" x2="517" y2="236" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="1015" y1="210" x2="1015" y2="236" stroke="#b88428" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <!-- Layer 3: Controlled Harness & RAG -->
+        <rect x="8" y="240" width="1144" height="104" rx="12" fill="#eaf5f2" stroke="#8fc4b7" stroke-width="1.5"/>
+        <rect x="8" y="240" width="132" height="104" rx="12" fill="#185b4e"/>
+        <text x="74" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">AI 能力层</text>
+        <text x="74" y="303" text-anchor="middle" font-size="10" fill="#c7e8df">可控 Harness 编排</text>
+
+        <rect x="158" y="256" width="166" height="72" rx="9" fill="#fff" stroke="#0b7665"/>
+        <text x="241" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">① 意图与查询改写</text>
+        <text x="241" y="295" text-anchor="middle" font-size="9.5" fill="#536862">IntentAgent + QueryRewriter</text>
+        <text x="241" y="311" text-anchor="middle" font-size="9.5" fill="#536862">多意图规则/模型拆分</text>
+        <line x1="324" y1="292" x2="346" y2="292" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+
+        <rect x="350" y="256" width="182" height="72" rx="9" fill="#fff" stroke="#0b7665"/>
+        <text x="441" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">② 混合检索 + 多样性</text>
+        <text x="441" y="295" text-anchor="middle" font-size="9.5" fill="#536862">BM25(jieba) + Vector RRF</text>
+        <text x="441" y="311" text-anchor="middle" font-size="9.5" fill="#536862">单文档切片配额防刷屏</text>
+        <line x1="532" y1="292" x2="554" y2="292" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+
+        <rect x="558" y="256" width="184" height="72" rx="9" fill="#fdf6e6" stroke="#b88428" stroke-width="1.5"/>
+        <text x="650" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#8c6014">③ EvidenceQualifier</text>
+        <text x="650" y="295" text-anchor="middle" font-size="9.5" fill="#705216">核验 doc.status==active</text>
+        <text x="650" y="311" text-anchor="middle" font-size="9.5" fill="#705216">过滤过期 / 跨部门越权切片</text>
+        <line x1="742" y1="292" x2="764" y2="292" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+
+        <rect x="768" y="256" width="176" height="72" rx="9" fill="#fff" stroke="#0b7665"/>
+        <text x="856" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">④ 生成 + Verifier</text>
+        <text x="856" y="295" text-anchor="middle" font-size="9.5" fill="#536862">引用校验 / 规则降级兜底</text>
+        <text x="856" y="311" text-anchor="middle" font-size="9.5" fill="#536862">Token 与分层成本统计</text>
+
+        <rect x="962" y="256" width="174" height="72" rx="9" fill="#fff" stroke="#b88428" stroke-dasharray="4 3"/>
+        <text x="1049" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#8c6014">SkillExecutor 执行器</text>
+        <text x="1049" y="295" text-anchor="middle" font-size="9.5" fill="#705216">SHA256 稳定灰度分桶</text>
+        <text x="1049" y="311" text-anchor="middle" font-size="9.5" fill="#705216">查询扩展 / Top-K / 模板</text>
+
+        <!-- Arrows L3 -> L4 -->
+        <line x1="441" y1="344" x2="441" y2="372" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="650" y1="344" x2="650" y2="372" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="856" y1="344" x2="856" y2="372" stroke="#0b7665" stroke-width="1.8" marker-end="url(#aa)"/>
+        <line x1="1049" y1="344" x2="1049" y2="372" stroke="#b88428" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <!-- Layer 4: Data & Fact Plane -->
+        <rect x="8" y="376" width="1144" height="88" rx="12" fill="#102d28" stroke="#0f3d36"/>
+        <rect x="8" y="376" width="132" height="88" rx="12" fill="#091f1b"/>
+        <text x="74" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#f0cf87">数据与事实层</text>
+        <text x="74" y="433" text-anchor="middle" font-size="10" fill="#8cb6ab">Memory / Mongo</text>
+
+        <rect x="158" y="388" width="316" height="64" rx="9" fill="rgba(255,255,255,0.08)" stroke="#5cb09c"/>
+        <text x="316" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">独立政策事实平面（Source of Truth）</text>
+        <text x="316" y="428" text-anchor="middle" font-size="10" fill="#bce0d6">documents · chunks · 向量索引(Memory/Milvus) · 冲突关系</text>
+        <text x="316" y="443" text-anchor="middle" font-size="9.5" fill="#8cb6ab">已审计资产：2,508 份芜湖公开文档 / 28,065 切片</text>
+
+        <rect x="492" y="388" width="316" height="64" rx="9" fill="rgba(255,255,255,0.08)" stroke="#5cb09c"/>
+        <text x="650" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">业务工单与全链路审计库</text>
+        <text x="650" y="428" text-anchor="middle" font-size="10" fill="#bce0d6">ticket_orders · history_diff · supplements · traces</text>
+        <text x="650" y="443" text-anchor="middle" font-size="9.5" fill="#8cb6ab">feedback_events（幂等重试恢复）· bad_cases</text>
+
+        <rect x="826" y="388" width="310" height="64" rx="9" fill="rgba(232,202,141,0.12)" stroke="#d8b05c"/>
+        <text x="981" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#f3d696">五层记忆与策略版本库</text>
+        <text x="981" y="428" text-anchor="middle" font-size="10" fill="#e5d4ae">工作 / 情景 / 用户 / 组织 / 学习记忆</text>
+        <text x="981" y="443" text-anchor="middle" font-size="9.5" fill="#c9b484">skills · strategy_versions · strategy_executions</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>架构设计重点：严格隔离「可学习记忆平面」与「权威政策事实平面」，避免错误经验污染现行法规依据</span>
+    <span>05 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 06: 4-SWIMLANE REQUIREMENTS FLOWCHART ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">05 · 核心业务需求泳道流程图（跨角色端到端协作）</span>
+    <span class="page-num">06 / 14</span>
+  </div>
+  <h1 class="title">四泳道业务流程图：串联诉求受理、AI 辅助、人工审核与策略治理</h1>
+  <p class="subtitle">明确标注每一个 AI 决策分支、降级兜底路径、人工审核退回返工环与反馈闭环触发点。</p>
+
+  <div class="content">
+    <div class="card diagram" style="flex:1;display:flex;align-items:center;">
+      <svg viewBox="0 0 1160 470" style="width:100%;height:455px;">
+        <defs>
+          <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+          </marker>
+          <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a93b39"/>
+          </marker>
+          <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b88428"/>
+          </marker>
+        </defs>
+
+        <!-- Swimlane backgrounds -->
+        <rect x="6" y="6" width="1148" height="104" rx="8" fill="#f5faf8" stroke="#cfe2dc"/>
+        <rect x="6" y="116" width="1148" height="122" rx="8" fill="#ffffff" stroke="#cfe2dc"/>
+        <rect x="6" y="244" width="1148" height="114" rx="8" fill="#fdfaf2" stroke="#ebd9ac"/>
+        <rect x="6" y="364" width="1148" height="98" rx="8" fill="#f4f8fc" stroke="#c8dceb"/>
+
+        <!-- Lane headers -->
+        <rect x="6" y="6" width="88" height="104" rx="8" fill="#0f3d36"/>
+        <text x="50" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">热线坐席</text>
+        <text x="50" y="70" text-anchor="middle" font-size="9.5" fill="#9fc7bc">operator</text>
+
+        <rect x="6" y="116" width="88" height="122" rx="8" fill="#0b7665"/>
+        <text x="50" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">AI Harness</text>
+        <text x="50" y="187" text-anchor="middle" font-size="9.5" fill="#d5f2ea">与确定性后端</text>
+
+        <rect x="6" y="244" width="88" height="114" rx="8" fill="#b88428"/>
+        <text x="50" y="295" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">审核员</text>
+        <text x="50" y="312" text-anchor="middle" font-size="9.5" fill="#fae8bf">reviewer</text>
+
+        <rect x="6" y="364" width="88" height="98" rx="8" fill="#245c8a"/>
+        <text x="50" y="408" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">管理员</text>
+        <text x="50" y="425" text-anchor="middle" font-size="9.5" fill="#cde3f5">admin</text>
+
+        <!-- Lane 1: Operator -->
+        <rect x="112" y="30" width="144" height="54" rx="24" fill="#0f3d36"/>
+        <text x="184" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">录入群众诉求文本</text>
+        <text x="184" y="70" text-anchor="middle" font-size="9.5" fill="#b7dcd2">或从政策问答一键转单</text>
+
+        <rect x="520" y="30" width="166" height="54" rx="8" fill="#fff" stroke="#0b7665" stroke-width="1.5"/>
+        <text x="603" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">核对草稿/缺项与依据</text>
+        <text x="603" y="70" text-anchor="middle" font-size="9.5" fill="#536862">人工编辑后点击「保存草稿」</text>
+
+        <rect x="860" y="30" width="156" height="54" rx="8" fill="#fdf6e6" stroke="#b88428" stroke-width="1.5"/>
+        <text x="938" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#8c6014">退回修订 / 追加补充</text>
+        <text x="938" y="70" text-anchor="middle" font-size="9.5" fill="#705216">不改原文 · 可触发重分析</text>
+
+        <!-- Lane 2: AI Harness -->
+        <rect x="112" y="144" width="150" height="60" rx="8" fill="#eaf5f2" stroke="#0b7665"/>
+        <text x="187" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">锁定 original_text</text>
+        <text x="187" y="185" text-anchor="middle" font-size="9.5" fill="#536862">Hybrid 检索 + Qualifier</text>
+        <text x="187" y="198" text-anchor="middle" font-size="9" fill="#536862">过滤过期/越权文档</text>
+
+        <!-- Diamond decision -->
+        <polygon points="348,140 416,174 348,208 280,174" fill="#fdf6e6" stroke="#b88428" stroke-width="1.5"/>
+        <text x="348" y="171" text-anchor="middle" font-size="10" font-weight="700" fill="#8c6014">LLM与有效</text>
+        <text x="348" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#8c6014">证据就绪?</text>
+
+        <rect x="448" y="126" width="144" height="42" rx="7" fill="#e5f5ee" stroke="#1d6f51"/>
+        <text x="520" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d6f51">LLM 结构化草拟</text>
+        <text x="520" y="159" text-anchor="middle" font-size="9" fill="#2c6b53">要素/分类/部门/引用</text>
+
+        <rect x="448" y="180" width="144" height="44" rx="7" fill="#fdf0ef" stroke="#a93b39"/>
+        <text x="520" y="199" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a93b39">规则降级 / 保守拒答</text>
+        <text x="520" y="214" text-anchor="middle" font-size="9" fill="#8f2d2b">置信度标「未评估」</text>
+
+        <rect x="650" y="144" width="166" height="60" rx="8" fill="#eaf5f2" stroke="#0b7665"/>
+        <text x="733" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">幂等保存 draft (v1)</text>
+        <text x="733" y="184" text-anchor="middle" font-size="9.5" fill="#536862">Idempotency-Key 去重</text>
+        <text x="733" y="198" text-anchor="middle" font-size="9" fill="#536862">留存 ai_initial_draft + Trace</text>
+
+        <rect x="860" y="144" width="156" height="60" rx="8" fill="#eaf5f2" stroke="#0b7665"/>
+        <text x="938" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d36">保护字段重新分析</text>
+        <text x="938" y="185" text-anchor="middle" font-size="9.5" fill="#536862">跳过 confirmed_fields</text>
+        <text x="938" y="198" text-anchor="middle" font-size="9" fill="#536862">CAS 递增 revision</text>
+
+        <!-- Lane 3: Reviewer -->
+        <rect x="650" y="274" width="150" height="54" rx="8" fill="#fff" stroke="#b88428" stroke-width="1.5"/>
+        <text x="725" y="297" text-anchor="middle" font-size="11" font-weight="700" fill="#8c6014">同屏审阅原文与依据</text>
+        <text x="725" y="314" text-anchor="middle" font-size="9.5" fill="#705216">核查分类/部门/合规性</text>
+
+        <polygon points="884,266 946,301 884,336 822,301" fill="#fff" stroke="#b88428" stroke-width="1.5"/>
+        <text x="884" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8c6014">审核</text>
+        <text x="884" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8c6014">通过?</text>
+
+        <rect x="1006" y="274" width="132" height="54" rx="24" fill="#1d6f51"/>
+        <text x="1072" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">审核确认终态</text>
+        <text x="1072" y="314" text-anchor="middle" font-size="9.5" fill="#d5f2e6">confirmed (交接)</text>
+
+        <!-- Lane 4: Admin -->
+        <rect x="150" y="388" width="230" height="52" rx="8" fill="#fff" stroke="#245c8a" stroke-width="1.4"/>
+        <text x="265" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#245c8a">政策知识入库与版本治理</text>
+        <text x="265" y="426" text-anchor="middle" font-size="9.5" fill="#466885">8步 Pipeline · active/归档状态管理</text>
+
+        <rect x="460" y="388" width="248" height="52" rx="8" fill="#fff" stroke="#245c8a" stroke-width="1.4"/>
+        <text x="584" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#245c8a">反馈归因与离线回放门禁</text>
+        <text x="584" y="426" text-anchor="middle" font-size="9.5" fill="#466885">提取受控遗漏词 · 留出集对照验证</text>
+
+        <rect x="786" y="388" width="276" height="52" rx="8" fill="#ebf3fa" stroke="#245c8a" stroke-width="1.5"/>
+        <text x="924" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#245c8a">StrategyGovernor 审批发布 / 一键回滚</text>
+        <text x="924" y="426" text-anchor="middle" font-size="9.5" fill="#466885">不可变版本快照 · 灰度分桶 · 负向立即回退</text>
+
+        <!-- Flow arrows -->
+        <line x1="184" y1="84" x2="184" y2="140" stroke="#0b7665" stroke-width="1.8" marker-end="url(#fa)"/>
+        <line x1="262" y1="174" x2="278" y2="174" stroke="#0b7665" stroke-width="1.8" marker-end="url(#fa)"/>
+        <path d="M 416 174 L 432 174 L 432 147 L 444 147" fill="none" stroke="#1d6f51" stroke-width="1.6" marker-end="url(#fa)"/>
+        <text x="424" y="142" font-size="9.5" font-weight="700" fill="#1d6f51">是</text>
+        <path d="M 416 174 L 432 174 L 432 202 L 444 202" fill="none" stroke="#a93b39" stroke-width="1.6" marker-end="url(#fr)"/>
+        <text x="424" y="216" font-size="9.5" font-weight="700" fill="#a93b39">否</text>
+
+        <path d="M 592 147 L 603 147 L 603 88" fill="none" stroke="#0b7665" stroke-width="1.6" marker-end="url(#fa)"/>
+        <path d="M 592 202 L 615 202 L 615 88" fill="none" stroke="#a93b39" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#fr)"/>
+        <path d="M 686 57 L 733 57 L 733 140" fill="none" stroke="#0b7665" stroke-width="1.8" marker-end="url(#fa)"/>
+        <line x1="733" y1="204" x2="733" y2="270" stroke="#0b7665" stroke-width="1.8" marker-end="url(#fa)"/>
+        <line x1="800" y1="301" x2="820" y2="301" stroke="#b88428" stroke-width="1.8" marker-end="url(#fg)"/>
+        <line x1="946" y1="301" x2="1002" y2="301" stroke="#1d6f51" stroke-width="2" marker-end="url(#fa)"/>
+        <text x="974" y="294" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d6f51">通过</text>
+
+        <!-- Reject rework path -->
+        <path d="M 884 266 L 884 228 L 1036 228 L 1036 57 L 1020 57" fill="none" stroke="#a93b39" stroke-width="1.6" marker-end="url(#fr)"/>
+        <text x="964" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a93b39">退回 rejected → 恢复 draft</text>
+        <line x1="938" y1="84" x2="938" y2="140" stroke="#b88428" stroke-width="1.6" marker-end="url(#fg)"/>
+        <path d="M 860 174 L 836 174 L 836 286 L 804 286" fill="none" stroke="#0b7665" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#fa)"/>
+
+        <!-- Feedback & Knowledge dashed links -->
+        <path d="M 884 336 L 884 352 L 584 352 L 584 384" fill="none" stroke="#245c8a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#fa)"/>
+        <text x="735" y="348" text-anchor="middle" font-size="9.5" fill="#245c8a">修订差异与退回信号进入反馈队列</text>
+        <line x1="708" y1="414" x2="782" y2="414" stroke="#245c8a" stroke-width="1.6" marker-end="url(#fa)"/>
+        <path d="M 265 388 L 265 216 L 187 216 L 187 208" fill="none" stroke="#245c8a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#fa)"/>
+        <text x="274" y="352" font-size="9" fill="#245c8a">权威事实供给</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>业务闭环：主链路（实线）保障每张工单可审核交接；治理链路（虚线）保障反馈不直接污染线上，须经回放与审批</span>
+    <span>06 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 07: SEQUENCE DIAGRAM 1 - TICKET CREATION ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">06 · 核心交互时序图 ①：智能立单与工单生成转派</span>
+    <span class="page-num">07 / 14</span>
+  </div>
+  <h1 class="title">UML 时序图 ①：诉求分析、规则降级、幂等创建与引用二次核验</h1>
+  <p class="subtitle">覆盖接口 <span class="mono">POST /api/v1/tickets/analyze</span>、<span class="mono">POST /api/v1/tickets (Idempotency-Key)</span> 与 <span class="mono">GET /api/v1/tickets/{id}</span>。</p>
+
+  <div class="content">
+    <div class="card diagram" style="flex:1;display:flex;align-items:center;">
+      <svg viewBox="0 0 1160 472" style="width:100%;height:458px;">
+        <defs>
+          <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d36"/>
+          </marker>
+          <marker id="sb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+          </marker>
+        </defs>
+
+        <!-- Participants -->
+        <g font-size="11" font-weight="700" text-anchor="middle">
+          <rect x="20" y="10" width="120" height="36" rx="7" fill="#0f3d36"/><text x="80" y="32" fill="#fff">坐席 / 前端</text>
+          <rect x="200" y="10" width="144" height="36" rx="7" fill="#0b7665"/><text x="272" y="32" fill="#fff">FastAPI &amp; RBAC</text>
+          <rect x="404" y="10" width="148" height="36" rx="7" fill="#0b7665"/><text x="478" y="32" fill="#fff">TicketAssistant</text>
+          <rect x="612" y="10" width="164" height="36" rx="7" fill="#185b4e"/><text x="694" y="32" fill="#fff">Retrieval + Qualifier</text>
+          <rect x="832" y="10" width="136" height="36" rx="7" fill="#b88428"/><text x="900" y="32" fill="#fff">LLM / 规则兜底</text>
+          <rect x="1014" y="10" width="130" height="36" rx="7" fill="#245c8a"/><text x="1079" y="32" fill="#fff">DataStore</text>
+        </g>
+
+        <!-- Lifelines -->
+        <g stroke="#b8cdc6" stroke-width="1.3" stroke-dasharray="5 4">
+          <line x1="80" y1="46" x2="80" y2="462"/>
+          <line x1="272" y1="46" x2="272" y2="462"/>
+          <line x1="478" y1="46" x2="478" y2="462"/>
+          <line x1="694" y1="46" x2="694" y2="462"/>
+          <line x1="900" y1="46" x2="900" y2="462"/>
+          <line x1="1079" y1="46" x2="1079" y2="462"/>
+        </g>
+
+        <!-- Activation bars -->
+        <rect x="267" y="64" width="10" height="206" fill="#d9eee8" stroke="#0b7665"/>
+        <rect x="473" y="88" width="10" height="176" fill="#d9eee8" stroke="#0b7665"/>
+        <rect x="689" y="104" width="10" height="34" fill="#d9eee8" stroke="#185b4e"/>
+        <rect x="267" y="302" width="10" height="148" fill="#d9eee8" stroke="#0b7665"/>
+        <rect x="473" y="318" width="10" height="124" fill="#d9eee8" stroke="#0b7665"/>
+
+        <!-- Step 1-2 -->
+        <line x1="80" y1="68" x2="263" y2="68" stroke="#0f3d36" stroke-width="1.6" marker-end="url(#sa)"/>
+        <text x="172" y="62" text-anchor="middle" font-size="10.5" fill="#132520">1. POST /tickets/analyze (诉求原文)</text>
+        <line x1="277" y1="90" x2="469" y2="90" stroke="#0f3d36" stroke-width="1.6" marker-end="url(#sa)"/>
+        <text x="374" y="84" text-anchor="middle" font-size="10" fill="#132520">2. Cookie 鉴权 → 推导服务端 principal</text>
+
+        <!-- Step 3-4: Retrieval -->
+        <line x1="483" y1="108" x2="685" y2="108" stroke="#0b7665" stroke-width="1.6" marker-end="url(#sb)"/>
+        <text x="584" y="102" text-anchor="middle" font-size="10" fill="#0f3d36">3. retrieve(text, top_k=4, allowed_dept_ids)</text>
+        <line x1="689" y1="134" x2="487" y2="134" stroke="#0b7665" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+        <text x="586" y="128" text-anchor="middle" font-size="9.5" fill="#536862">4. 仅返回 active 有效政策片段 evidence[]</text>
+
+        <!-- ALT box: LLM vs Fallback -->
+        <rect x="454" y="146" width="516" height="84" rx="7" fill="#fdfaf2" stroke="#d8b566" stroke-width="1.3"/>
+        <rect x="454" y="146" width="52" height="18" rx="4" fill="#b88428"/>
+        <text x="480" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">ALT</text>
+        <text x="514" y="159" font-size="9.5" font-weight="700" fill="#8c6014">[模型可用] LLM 结构化抽取 (analysis_mode="llm")</text>
+        <line x1="483" y1="175" x2="896" y2="175" stroke="#0f3d36" stroke-width="1.4" marker-end="url(#sa)"/>
+        <text x="690" y="170" text-anchor="middle" font-size="9.5" fill="#132520">5a. complete_json(要素/分类/部门/话术 + evidence) → 返回带置信度草稿</text>
+
+        <line x1="454" y1="190" x2="970" y2="190" stroke="#d8b566" stroke-dasharray="4 3"/>
+        <text x="514" y="203" font-size="9.5" font-weight="700" fill="#a93b39">[无密钥 / 超时 / 解析失败] 触发 _heuristic 规则回退</text>
+        <line x1="483" y1="218" x2="896" y2="218" stroke="#a93b39" stroke-width="1.4" marker-end="url(#sa)"/>
+        <text x="690" y="213" text-anchor="middle" font-size="9.5" fill="#8f2d2b">5b. 生成规则草稿 (confidence=null → 前端诚实展示「未评估」)</text>
+
+        <!-- Step 6-7: Trace & Return -->
+        <line x1="483" y1="246" x2="1075" y2="246" stroke="#245c8a" stroke-width="1.4" marker-end="url(#sa)"/>
+        <text x="780" y="241" text-anchor="middle" font-size="9.5" fill="#245c8a">6. 落盘执行 Trace (trace_id, latency_ms, usage, cost_status)</text>
+        <line x1="267" y1="266" x2="84" y2="266" stroke="#0b7665" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+        <text x="176" y="260" text-anchor="middle" font-size="10" fill="#0f3d36">7. 展示草案 + 黄色缺项提醒 + 政策依据</text>
+
+        <!-- Divider: Save -->
+        <line x1="20" y1="286" x2="1144" y2="286" stroke="#d6e3df" stroke-dasharray="6 4"/>
+        <text x="580" y="282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b7665">—— 人工核对编辑后保存工单草稿（幂等防重 + 读回重校验） ——</text>
+
+        <!-- Step 8-12 -->
+        <line x1="80" y1="308" x2="263" y2="308" stroke="#0f3d36" stroke-width="1.6" marker-end="url(#sa)"/>
+        <text x="172" y="302" text-anchor="middle" font-size="10" fill="#132520">8. POST /tickets (Idempotency-Key)</text>
+        <line x1="277" y1="324" x2="469" y2="324" stroke="#0f3d36" stroke-width="1.5" marker-end="url(#sa)"/>
+        <text x="374" y="319" text-anchor="middle" font-size="9.5" fill="#132520">9. save(draft, principal, idem_key)</text>
+
+        <line x1="483" y1="348" x2="1075" y2="348" stroke="#245c8a" stroke-width="1.6" marker-end="url(#sa)"/>
+        <text x="780" y="342" text-anchor="middle" font-size="10" fill="#245c8a">10. 原子校验幂等键 → 写入 ticket_orders (status="draft", revision=1, ai_initial_draft)</text>
+        <line x1="1075" y1="372" x2="487" y2="372" stroke="#245c8a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+        <text x="780" y="366" text-anchor="middle" font-size="9.5" fill="#536862">11. 同 key 同载荷直接返回原工单；同 key 异载荷抛 409 StaleRevision</text>
+
+        <line x1="80" y1="404" x2="263" y2="404" stroke="#0b7665" stroke-width="1.5" marker-end="url(#sb)"/>
+        <text x="172" y="398" text-anchor="middle" font-size="10" fill="#0f3d36">12. 刷新 GET /tickets/{id}</text>
+        <line x1="483" y1="420" x2="689" y2="420" stroke="#185b4e" stroke-width="1.5" marker-end="url(#sb)"/>
+        <text x="586" y="414" text-anchor="middle" font-size="9.5" fill="#185b4e">13. 读回时二次核验 evidence 权威 chunk 状态</text>
+        <line x1="267" y1="444" x2="84" y2="444" stroke="#0b7665" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+        <text x="176" y="438" text-anchor="middle" font-size="10" font-weight="700" fill="#1d6f51">14. 渲染已持久化草稿卡片（刷新不丢失）</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>源码实证：backend/app/api/routes/tickets.py · backend/app/ticket/service.py · backend/tests/test_ticket_idempotency.py</span>
+    <span>07 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 08: SEQUENCE DIAGRAM 2 - REWORK & CAS ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">07 · 核心交互时序图 ②：审核退回、CAS 并发冲突与返工字段保护</span>
+    <span class="page-num">08 / 14</span>
+  </div>
+  <h1 class="title">UML 时序图 ②：用确定性状态锁住越权(403)、并发(409)与篡改(400)</h1>
+  <p class="subtitle">完整还原 2026-12-14 实测工单 <span class="mono">12345-2026121417481252CE</span> 从 v1→v4 流转中的全部防护交互。</p>
+
+  <div class="content">
+    <div class="card diagram" style="flex:1;display:flex;align-items:center;">
+      <svg viewBox="0 0 1160 472" style="width:100%;height:458px;">
+        <defs>
+          <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d36"/>
+          </marker>
+          <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a93b39"/>
+          </marker>
+          <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d6f51"/>
+          </marker>
+        </defs>
+
+        <!-- Participants -->
+        <g font-size="11" font-weight="700" text-anchor="middle">
+          <rect x="20" y="10" width="130" height="36" rx="7" fill="#536862"/><text x="85" y="32" fill="#fff">坐席 operator</text>
+          <rect x="218" y="10" width="144" height="36" rx="7" fill="#b88428"/><text x="290" y="32" fill="#fff">审核员 A (主操作)</text>
+          <rect x="430" y="10" width="144" height="36" rx="7" fill="#8c6014"/><text x="502" y="32" fill="#fff">审核员 B (并发)</text>
+          <rect x="650" y="10" width="204" height="36" rx="7" fill="#0b7665"/><text x="752" y="32" fill="#fff">TicketAssistant (RBAC+CAS)</text>
+          <rect x="942" y="10" width="194" height="36" rx="7" fill="#245c8a"/><text x="1039" y="32" fill="#fff">DataStore (cas_upsert)</text>
+        </g>
+
+        <!-- Lifelines -->
+        <g stroke="#b8cdc6" stroke-width="1.3" stroke-dasharray="5 4">
+          <line x1="85" y1="46" x2="85" y2="462"/>
+          <line x1="290" y1="46" x2="290" y2="462"/>
+          <line x1="502" y1="46" x2="502" y2="462"/>
+          <line x1="752" y1="46" x2="752" y2="462"/>
+          <line x1="1039" y1="46" x2="1039" y2="462"/>
+        </g>
+
+        <!-- Block 1: 403 RBAC -->
+        <rect x="34" y="56" width="760" height="54" rx="7" fill="#fdf0ef" stroke="#e6b7b5"/>
+        <text x="46" y="71" font-size="9.5" font-weight="700" fill="#a93b39">护栏 ① 角色权限隔离（RBAC）</text>
+        <line x1="85" y1="84" x2="748" y2="84" stroke="#a93b39" stroke-width="1.5" marker-end="url(#mr)"/>
+        <text x="415" y="79" text-anchor="middle" font-size="10" fill="#8f2d2b">1. PATCH /tickets/{id} (status="confirmed", revision=1)</text>
+        <line x1="748" y1="102" x2="89" y2="102" stroke="#a93b39" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mr)"/>
+        <text x="415" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#a93b39">2. 返回 403 Forbidden（坐席禁止执行状态流转）</text>
+
+        <!-- Block 2: Reject & Restore -->
+        <line x1="290" y1="136" x2="748" y2="136" stroke="#0f3d36" stroke-width="1.6" marker-end="url(#ma)"/>
+        <text x="518" y="130" text-anchor="middle" font-size="10" fill="#132520">3. PATCH /tickets/{id} (status="rejected", revision=1, note="审核退回")</text>
+        <line x1="752" y1="154" x2="1035" y2="154" stroke="#245c8a" stroke-width="1.5" marker-end="url(#ma)"/>
+        <text x="894" y="148" text-anchor="middle" font-size="9.5" fill="#245c8a">4. cas_upsert(exp=1 → rev=2, 记 diff)</text>
+        <line x1="748" y1="172" x2="294" y2="172" stroke="#1d6f51" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#mg)"/>
+        <text x="518" y="167" text-anchor="middle" font-size="9.5" fill="#1d6f51">5. 200 OK → status="rejected", revision=2</text>
+
+        <line x1="290" y1="202" x2="748" y2="202" stroke="#0f3d36" stroke-width="1.6" marker-end="url(#ma)"/>
+        <text x="518" y="196" text-anchor="middle" font-size="10" fill="#132520">6. PATCH /tickets/{id} (status="draft", revision=2, note="退回草稿")</text>
+        <line x1="752" y1="218" x2="1035" y2="218" stroke="#245c8a" stroke-width="1.5" marker-end="url(#ma)"/>
+        <text x="894" y="213" text-anchor="middle" font-size="9.5" fill="#245c8a">7. cas_upsert(exp=2 → rev=3)</text>
+
+        <!-- Block 3: 409 Stale & 400 Immutable -->
+        <rect x="242" y="236" width="844" height="92" rx="7" fill="#fdfaf2" stroke="#dfc17a"/>
+        <text x="254" y="252" font-size="9.5" font-weight="700" fill="#8c6014">护栏 ② 乐观并发冲突 (409) &amp; 护栏 ③ 原始诉求不可变 (400)</text>
+
+        <line x1="502" y1="270" x2="748" y2="270" stroke="#a93b39" stroke-width="1.5" marker-end="url(#mr)"/>
+        <text x="625" y="265" text-anchor="middle" font-size="9.5" fill="#8f2d2b">8. 携带旧版本 revision=2 提交更新</text>
+        <line x1="748" y1="286" x2="506" y2="286" stroke="#a93b39" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mr)"/>
+        <text x="625" y="282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a93b39">9. 返回 409 Conflict (StaleRevision，提示刷新)</text>
+
+        <line x1="290" y1="306" x2="748" y2="306" stroke="#a93b39" stroke-width="1.5" marker-end="url(#mr)"/>
+        <text x="518" y="301" text-anchor="middle" font-size="9.5" fill="#8f2d2b">10. PATCH 尝试写入 fields.original_text = "forged"</text>
+        <line x1="748" y1="322" x2="294" y2="322" stroke="#a93b39" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mr)"/>
+        <text x="518" y="318" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a93b39">11. 返回 400 Bad Request (ForbiddenField，保护群众原话)</text>
+
+        <!-- Block 4: Reanalyze & Confirm -->
+        <rect x="242" y="340" width="844" height="114" rx="7" fill="#e5f5ee" stroke="#9cd0b8"/>
+        <text x="254" y="356" font-size="9.5" font-weight="700" fill="#1d6f51">护栏 ④ 返工重分析保护人工确认字段 + 终态确认</text>
+
+        <line x1="290" y1="376" x2="748" y2="376" stroke="#0f3d36" stroke-width="1.5" marker-end="url(#ma)"/>
+        <text x="518" y="371" text-anchor="middle" font-size="10" fill="#132520">12. POST /tickets/{id}/reanalyze (revision=3)</text>
+        <line x1="752" y1="392" x2="1035" y2="392" stroke="#1d6f51" stroke-width="1.5" marker-end="url(#mg)"/>
+        <text x="894" y="387" text-anchor="middle" font-size="9.5" fill="#1d6f51">13. 仅更新未确认字段，跳过 confirmed_fields</text>
+
+        <line x1="290" y1="422" x2="748" y2="422" stroke="#1d6f51" stroke-width="1.8" marker-end="url(#mg)"/>
+        <text x="518" y="416" text-anchor="middle" font-size="10" font-weight="700" fill="#1d6f51">14. PATCH /tickets/{id} (status="confirmed", latest revision)</text>
+        <line x1="752" y1="438" x2="1035" y2="438" stroke="#1d6f51" stroke-width="1.6" marker-end="url(#mg)"/>
+        <text x="894" y="433" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d6f51">15. 写入终态 confirmed（后续流转置空集）</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>验收实证：portfolio/06_demo/final_e2e_acceptance.json（403/409/400 全命中）· ticket_mutation_results.json（并发 200/409 仅递增一次版本）</span>
+    <span>08 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 09: STATE MACHINE, ER MODEL & RBAC ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">08 · 工单状态机、核心数据模型（ER）与权限矩阵</span>
+    <span class="page-num">09 / 14</span>
+  </div>
+  <h1 class="title">源码级状态机 + 核心实体关系 ER 图：打通工单、事实与治理数据链</h1>
+  <p class="subtitle">明确核销 V1.0 状态模型差异，并以 Trace ID 与版本键建立「工单 ↔ 政策原文 ↔ 反馈 ↔ Skill」全链路可追溯关系。</p>
+
+  <div class="content">
+    <div class="grid2">
+      <div class="card diagram">
+        <h3>源码核实三态机 <span class="badge b-pass">service.py:27-28</span></h3>
+        <svg viewBox="0 0 550 132" style="width:100%;height:126px;">
+          <defs>
+            <marker id="st" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+            </marker>
+          </defs>
+          <circle cx="20" cy="56" r="7" fill="#0f3d36"/>
+          <line x1="27" y1="56" x2="62" y2="56" stroke="#0b7665" stroke-width="1.8" marker-end="url(#st)"/>
+
+          <rect x="66" y="32" width="122" height="48" rx="9" fill="#eaf5f2" stroke="#0b7665" stroke-width="1.6"/>
+          <text x="127" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d36">draft 草稿待审</text>
+          <text x="127" y="70" text-anchor="middle" font-size="9.5" fill="#536862">POST /tickets (v1)</text>
+
+          <line x1="188" y1="45" x2="292" y2="26" stroke="#1d6f51" stroke-width="1.8" marker-end="url(#st)"/>
+          <text x="240" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d6f51">reviewer 确认</text>
+
+          <rect x="296" y="6" width="144" height="42" rx="9" fill="#e5f5ee" stroke="#1d6f51" stroke-width="1.6"/>
+          <text x="368" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#1d6f51">confirmed 终态</text>
+          <text x="368" y="40" text-anchor="middle" font-size="9.5" fill="#2c6b53">transitions = set()</text>
+
+          <line x1="188" y1="67" x2="292" y2="88" stroke="#a93b39" stroke-width="1.8" marker-end="url(#st)"/>
+          <text x="240" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a93b39">reviewer 退回</text>
+
+          <rect x="296" y="68" width="144" height="44" rx="9" fill="#fdf6e6" stroke="#b88428" stroke-width="1.6"/>
+          <text x="368" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#8c6014">rejected 已退回</text>
+          <text x="368" y="103" text-anchor="middle" font-size="9.5" fill="#705216">可恢复 draft / 重分析</text>
+
+          <path d="M 440 90 C 510 90, 510 124, 127 124 L 127 83" fill="none" stroke="#b88428" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#st)"/>
+          <text x="494" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c6014">恢复草稿</text>
+          <text x="494" y="81" text-anchor="middle" font-size="9" fill="#536862">status=draft</text>
+        </svg>
+        <p style="margin:3px 0 0;font-size:10.5px;color:var(--muted);"><strong>核实差异：</strong>源码未设独立 <span class="mono">pending_review</span> 状态；保存即为审核员可见的 <span class="mono">draft</span>。</p>
+      </div>
+
+      <div class="card">
+        <h3>服务端 RBAC 权限矩阵 <span class="badge b-pass">routes/tickets.py</span></h3>
+        <table>
+          <thead><tr><th>操作能力</th><th>坐席</th><th>审核员</th><th>部门管理员</th><th>系统管理员</th></tr></thead>
+          <tbody>
+            <tr><td>查看工单范围</td><td>仅本人</td><td>全部</td><td>本部门只读</td><td>全部</td></tr>
+            <tr><td>编辑草案字段</td><td>本人草稿</td><td>全部未确认</td><td>禁止</td><td>全权</td></tr>
+            <tr><td>确认/退回流转</td><td><span class="badge b-block">403</span></td><td><span class="badge b-pass">允许</span></td><td><span class="badge b-block">403</span></td><td><span class="badge b-pass">允许</span></td></tr>
+            <tr><td>修改 original_text</td><td colspan="4"><span class="badge b-block">全角色禁止 (400)</span> 仅允追加 supplements</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card diagram" style="flex:1;">
+      <h3>核心业务与治理数据模型（ER 实体关系图）</h3>
+      <svg viewBox="0 0 1160 225" style="width:100%;height:210px;">
+        <defs>
+          <marker id="er" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#245c8a"/>
+          </marker>
+        </defs>
+        <!-- Entity 1: TICKET_ORDER -->
+        <rect x="10" y="14" width="248" height="196" rx="9" fill="#fff" stroke="#0b7665" stroke-width="1.6"/>
+        <rect x="10" y="14" width="248" height="28" rx="9" fill="#0f3d36"/>
+        <text x="134" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">TICKET_ORDER (工单主表)</text>
+        <g font-size="10" font-family="Consolas, Microsoft YaHei" fill="#1f352f">
+          <text x="20" y="59">PK _id / ticket_no</text>
+          <text x="20" y="76">status: draft|rejected|confirmed</text>
+          <text x="20" y="93">revision: int (CAS 乐观锁)</text>
+          <text x="20" y="110">original_text: 不可变原话</text>
+          <text x="20" y="127">ai_initial_draft: 服务端留存初稿</text>
+          <text x="20" y="144">confirmed_fields[]: 防覆写集合</text>
+          <text x="20" y="161">supplements[] / history[diff]</text>
+          <text x="20" y="178">FK source_trace_id / evidence[]</text>
+          <text x="20" y="195">created_by / analysis_mode</text>
+        </g>
+
+        <!-- Entity 2: TRACE -->
+        <rect x="314" y="14" width="224" height="108" rx="9" fill="#fff" stroke="#245c8a" stroke-width="1.5"/>
+        <rect x="314" y="14" width="224" height="26" rx="9" fill="#245c8a"/>
+        <text x="426" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">TRACE (执行全链路留痕)</text>
+        <g font-size="10" font-family="Consolas, Microsoft YaHei" fill="#1f352f">
+          <text x="324" y="56">PK trace_id / session_id</text>
+          <text x="324" y="72">query / intent / dept_id</text>
+          <text x="324" y="88">retrieved_ids[] / citations[]</text>
+          <text x="324" y="104">latency_ms / usage / cost_status</text>
+        </g>
+
+        <!-- Entity 3: DOCUMENT & CHUNK -->
+        <rect x="314" y="136" width="224" height="74" rx="9" fill="#eaf5f2" stroke="#0b7665" stroke-width="1.5"/>
+        <rect x="314" y="136" width="224" height="24" rx="9" fill="#0b7665"/>
+        <text x="426" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">DOCUMENT 1──N CHUNK (事实平面)</text>
+        <g font-size="9.5" font-family="Consolas, Microsoft YaHei" fill="#1f352f">
+          <text x="324" y="175">doc_id / version / status(active)</text>
+          <text x="324" y="190">effective_date / expiry_date / dept_id</text>
+          <text x="324" y="204">chunk_id / content_hash / embed_space</text>
+        </g>
+
+        <!-- Entity 4: FEEDBACK & BAD_CASE -->
+        <rect x="602" y="14" width="234" height="108" rx="9" fill="#fdf6e6" stroke="#b88428" stroke-width="1.5"/>
+        <rect x="602" y="14" width="234" height="26" rx="9" fill="#b88428"/>
+        <text x="719" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">FEEDBACK_EVENT / BAD_CASE</text>
+        <g font-size="10" font-family="Consolas, Microsoft YaHei" fill="#3a2c0f">
+          <text x="612" y="56">PK event_id (幂等消费/恢复)</text>
+          <text x="612" y="72">FK trace_id / ticket_id</text>
+          <text x="612" y="88">type: routing/fact/omission</text>
+          <text x="612" y="104">validated / reviewer_id / term</text>
+        </g>
+
+        <!-- Entity 5: SKILL & STRATEGY_VERSION -->
+        <rect x="896" y="14" width="252" height="196" rx="9" fill="#fff" stroke="#8c6014" stroke-width="1.6"/>
+        <rect x="896" y="14" width="252" height="28" rx="9" fill="#8c6014"/>
+        <text x="1022" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">SKILL &amp; STRATEGY_VERSION</text>
+        <g font-size="10" font-family="Consolas, Microsoft YaHei" fill="#2d2412">
+          <text x="906" y="59">PK _id / version / immutable</text>
+          <text x="906" y="76">scope: global|department</text>
+          <text x="906" y="93">status: pending|active|deprecated</text>
+          <text x="906" y="110">trigger.intent_patterns[]</text>
+          <text x="906" y="127">action.steps[] (retrieve/template)</text>
+          <text x="906" y="144">replay.passed (审批前置门禁)</text>
+          <text x="906" y="161">approved_by / replaces / rollback</text>
+          <text x="906" y="178">gray_percent (SHA256 稳定分桶)</text>
+          <text x="906" y="195">strategy_executions[] (命中统计)</text>
+        </g>
+
+        <!-- Entity 6: Note -->
+        <rect x="602" y="136" width="234" height="74" rx="9" fill="#f4f8fc" stroke="#9ec0dc"/>
+        <text x="614" y="156" font-size="10.5" font-weight="700" fill="#245c8a">数据一致性与审计不变量</text>
+        <text x="614" y="174" font-size="9.5" fill="#3b5870">• 工单与问答共享权威 Chunk 引用口径</text>
+        <text x="614" y="190" font-size="9.5" fill="#3b5870">• Skill 每次审批/回滚均写入不可变快照</text>
+        <text x="614" y="205" font-size="9.5" fill="#3b5870">• 敏感个人信息禁止写入长期用户记忆</text>
+
+        <!-- ER Connectors -->
+        <line x1="258" y1="68" x2="310" y2="68" stroke="#245c8a" stroke-width="1.6" marker-end="url(#er)"/>
+        <text x="284" y="61" text-anchor="middle" font-size="9" fill="#245c8a">N:1</text>
+
+        <line x1="258" y1="176" x2="310" y2="176" stroke="#0b7665" stroke-width="1.6" marker-end="url(#er)"/>
+        <text x="284" y="169" text-anchor="middle" font-size="9" fill="#0b7665">引用</text>
+
+        <line x1="426" y1="122" x2="426" y2="134" stroke="#0b7665" stroke-width="1.5"/>
+        <line x1="538" y1="68" x2="598" y2="68" stroke="#b88428" stroke-width="1.6" marker-end="url(#er)"/>
+        <text x="568" y="61" text-anchor="middle" font-size="9" fill="#b88428">1:N</text>
+
+        <line x1="836" y1="68" x2="892" y2="68" stroke="#8c6014" stroke-width="1.6" marker-end="url(#er)"/>
+        <text x="864" y="61" text-anchor="middle" font-size="9" fill="#8c6014">合成</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>源码依据：backend/app/storage/models.py · backend/app/ticket/service.py · backend/app/loop/strategy_governance.py</span>
+    <span>09 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10: SEQUENCE DIAGRAM 3 - RAG & SAFETY ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">09 · 核心交互时序图 ③：可信政策问答、RAG 资格校验与一键转工单</span>
+    <span class="page-num">10 / 14</span>
+  </div>
+  <h1 class="title">UML 时序图 ③：如何控制政策幻觉并打通「问答 → 工单草稿」联动</h1>
+  <p class="subtitle">所有检索候选必须先过 <span class="mono">EvidenceQualifier</span>（active / 有效期 / 部门权限）再进入生成与 Verifier；证据不足强制转人工。</p>
+
+  <div class="content">
+    <div class="card diagram">
+      <svg viewBox="0 0 1160 338" style="width:100%;height:326px;">
+        <defs>
+          <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d36"/>
+          </marker>
+          <marker id="rb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7665"/>
+          </marker>
+        </defs>
+
+        <g font-size="10.5" font-weight="700" text-anchor="middle">
+          <rect x="16" y="8" width="122" height="34" rx="7" fill="#0f3d36"/><text x="77" y="29" fill="#fff">坐席 (Chat.tsx)</text>
+          <rect x="188" y="8" width="144" height="34" rx="7" fill="#0b7665"/><text x="260" y="29" fill="#fff">Harness Orchestrator</text>
+          <rect x="382" y="8" width="134" height="34" rx="7" fill="#b88428"/><text x="449" y="29" fill="#fff">SkillExecutor</text>
+          <rect x="564" y="8" width="144" height="34" rx="7" fill="#185b4e"/><text x="636" y="29" fill="#fff">Hybrid RRF 检索</text>
+          <rect x="756" y="8" width="154" height="34" rx="7" fill="#a93b39"/><text x="833" y="29" fill="#fff">EvidenceQualifier</text>
+          <rect x="958" y="8" width="184" height="34" rx="7" fill="#245c8a"/><text x="1050" y="29" fill="#fff">Verifier / from-chat</text>
+        </g>
+
+        <g stroke="#b8cdc6" stroke-width="1.2" stroke-dasharray="5 4">
+          <line x1="77" y1="42" x2="77" y2="332"/>
+          <line x1="260" y1="42" x2="260" y2="332"/>
+          <line x1="449" y1="42" x2="449" y2="332"/>
+          <line x1="636" y1="42" x2="636" y2="332"/>
+          <line x1="833" y1="42" x2="833" y2="332"/>
+          <line x1="1050" y1="42" x2="1050" y2="332"/>
+        </g>
+
+        <line x1="77" y1="62" x2="256" y2="62" stroke="#0f3d36" stroke-width="1.5" marker-end="url(#ra)"/>
+        <text x="166" y="57" text-anchor="middle" font-size="9.5">1. POST /api/v1/chat (政策咨询)</text>
+
+        <line x1="260" y1="84" x2="445" y2="84" stroke="#b88428" stroke-width="1.5" marker-end="url(#ra)"/>
+        <text x="352" y="79" text-anchor="middle" font-size="9.5" fill="#8c6014">2. 意图分类/拆分 → matching + 哈希灰度分桶</text>
+        <line x1="445" y1="104" x2="264" y2="104" stroke="#b88428" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#rb)"/>
+        <text x="352" y="99" text-anchor="middle" font-size="9" fill="#705216">3. SkillPlan (扩展 queries[], top_k, 模板约束)</text>
+
+        <line x1="260" y1="126" x2="632" y2="126" stroke="#0b7665" stroke-width="1.5" marker-end="url(#rb)"/>
+        <text x="446" y="121" text-anchor="middle" font-size="9.5" fill="#0f3d36">4. BM25(jieba) + Vector RRF 混合召回 + 单文档配额</text>
+
+        <line x1="636" y1="148" x2="829" y2="148" stroke="#a93b39" stroke-width="1.6" marker-end="url(#ra)"/>
+        <text x="732" y="143" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a93b39">5. 核验 active / 有效期 / 部门权限</text>
+        <line x1="829" y1="168" x2="264" y2="168" stroke="#0b7665" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#rb)"/>
+        <text x="546" y="163" text-anchor="middle" font-size="9.5" fill="#1d6f51">6. 返回合格权威引用 citations[]（含 doc_title, version, chunk_index, snippet）</text>
+
+        <!-- ALT safety -->
+        <rect x="236" y="180" width="888" height="72" rx="7" fill="#fdf0ef" stroke="#e4b5b3"/>
+        <rect x="236" y="180" width="52" height="17" rx="4" fill="#a93b39"/>
+        <text x="262" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">ALT</text>
+        <text x="296" y="192" font-size="9.5" font-weight="700" fill="#a93b39">[无有效证据 / 政策冲突 / 注入隐私风险 / 模型离线] 保守拒答并标记 requires_manual_review = true</text>
+        <line x1="260" y1="210" x2="1046" y2="210" stroke="#a93b39" stroke-width="1.4" marker-end="url(#ra)"/>
+        <text x="652" y="205" text-anchor="middle" font-size="9.5" fill="#8f2d2b">7a. 拒绝编造结论，返回「当前证据无法安全答复，请人工复核」+ 原文切片供人工核对</text>
+        <line x1="236" y1="222" x2="1124" y2="222" stroke="#e4b5b3" stroke-dasharray="4 3"/>
+        <line x1="260" y1="242" x2="1046" y2="242" stroke="#1d6f51" stroke-width="1.4" marker-end="url(#rb)"/>
+        <text x="652" y="237" text-anchor="middle" font-size="9.5" fill="#1d6f51">7b. [证据充分且 LLM 可用] 基于 citations 生成答复 → Verifier 核验事实一致性与引用绑定</text>
+
+        <line x1="256" y1="270" x2="81" y2="270" stroke="#0b7665" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#rb)"/>
+        <text x="168" y="264" text-anchor="middle" font-size="9.5" fill="#0f3d36">8. 展示答复、折叠政策依据、路由部门与复核提示</text>
+
+        <!-- OPT handoff -->
+        <rect x="52" y="282" width="1072" height="44" rx="7" fill="#eaf5f2" stroke="#9cd0be"/>
+        <rect x="52" y="282" width="52" height="17" rx="4" fill="#0b7665"/>
+        <text x="78" y="294" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">OPT</text>
+        <text x="112" y="294" font-size="9.5" font-weight="700" fill="#0f3d36">[坐席点击「创建待审核工单草稿」] 跨工作台一键联动</text>
+        <line x1="77" y1="314" x2="1046" y2="314" stroke="#0b7665" stroke-width="1.5" marker-end="url(#rb)"/>
+        <text x="560" y="309" text-anchor="middle" font-size="9.5" fill="#0f3d36">9. POST /api/v1/tickets/from-chat（完整透传原始诉求 + citations[] + safety 元数据 → 跳转工单工作台）</text>
+      </svg>
+    </div>
+
+    <div class="card" style="padding:9px 13px;">
+      <h3>关键异常与防幻觉产品规则</h3>
+      <table>
+        <thead><tr><th>异常 / 风险场景</th><th>系统处理逻辑</th><th>界面与人工交互</th></tr></thead>
+        <tbody>
+          <tr><td>过期政策 / 废止条款</td><td><span class="mono">EvidenceQualifier</span> 按 <span class="mono">status/expiry_date</span> 前置剔除</td><td>不进入有效引用列表，避免误引旧规</td></tr>
+          <tr><td>Prompt Injection / 隐私套取</td><td>安全规则识别拦截并置空有效检索</td><td>L2 冻结测试集模板风险拦截率实测 <strong>100% (36/36)</strong></td></tr>
+          <tr><td>单文档多切片占满 Top-K</td><td>支持 <span class="mono">max_chunks_per_doc</span> 多样性配额与多意图拆分</td><td>64 题诊断留出集无关切片由 1.52 降至 0.88</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>源码依据：backend/app/harness/orchestrator.py · backend/app/retrieval/qualifier.py · web/src/components/Chat.tsx</span>
+    <span>10 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 11: ANNOTATED LIVE SCREENSHOTS 1 ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">10 · PRD 核心界面实机走查 ①：坐席立单与可信政策问答</span>
+    <span class="page-num">11 / 14</span>
+  </div>
+  <h1 class="title">带交互热点标注的真实产品界面（2026-12-14 生产构建实拍）</h1>
+  <p class="subtitle">基于本地 FastAPI（入库 3 份真实芜湖公开政策）+ Next.js 15 生产构建（零开发角标），界面统一标注「演示环境 · 模拟数据」。</p>
+
+  <div class="content">
+    <div class="grid2" style="flex:1;min-height:0;">
+      <div class="shot-box">
+        <div class="shot-wrap">
+          <img src="assets/01_operator_ticket_draft.png" alt="坐席工单工作台标注截图" style="height:352px;" />
+          <div class="pin" style="top:138px;left:126px;">1</div>
+          <div class="pin" style="top:116px;right:46px;">2</div>
+          <div class="pin" style="top:292px;left:286px;">3</div>
+        </div>
+        <div class="shot-cap"><b>坐席工单工作台（operator）</b><span class="badge b-warn">规则回退 · 合成诉求</span></div>
+        <p style="margin:0;font-size:11px;line-height:1.45;"><strong>①</strong> 左侧锁定不可变群众原话（烧烤店深夜油烟噪声）；<strong>②</strong> 规则降级时诚实显示「未评估」防误导；<strong>③</strong> 黄色横幅显式提醒缺失「诉求发生时间、具体地点或地址」，不编造未知信息。</p>
+      </div>
+
+      <div class="shot-box">
+        <div class="shot-wrap">
+          <img src="assets/02_operator_policy_qa.png" alt="可信政策问答工作台标注截图" style="height:352px;" />
+          <div class="pin" style="top:164px;left:222px;">4</div>
+          <div class="pin" style="top:220px;left:208px;">5</div>
+        </div>
+        <div class="shot-cap"><b>可信政策问答（Chat.tsx）</b><span class="badge b-pass">实查芜湖维修资金办法</span></div>
+        <p style="margin:0;font-size:11px;line-height:1.45;"><strong>④</strong> 无模型密钥时触发安全护栏「需人工审核确认」并展示智能路由（住房和城乡建设局）；<strong>⑤</strong> 展开可核对 5 条真实条款原文切片，底部支持一键「创建待审核工单草稿」。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>原图路径：portfolio/06_demo/screenshots/final_v1_1/01_operator_ticket_draft.png · 02_operator_policy_qa.png</span>
+    <span>11 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12: ANNOTATED LIVE SCREENSHOTS 2 ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">11 · PRD 核心界面实机走查 ②：审核返工与运营治理后台</span>
+    <span class="page-num">12 / 14</span>
+  </div>
+  <h1 class="title">三角色完整交接闭环：审核退回返工、态势总览与知识入库治理</h1>
+  <p class="subtitle">本轮实跑工单 <span class="mono">12345-2026121417481252CE</span> 完成 <span class="mono">v1(draft) → v2(rejected) → v3(draft) → v4(confirmed)</span> 全程验证（0 条 pageerror）。</p>
+
+  <div class="content">
+    <div class="grid3" style="flex:1;min-height:0;">
+      <div class="shot-box">
+        <div class="shot-wrap">
+          <img src="assets/04_reviewer_rework_rejected.png" alt="审核工作台退回状态截图" style="height:316px;" />
+          <div class="pin" style="top:64px;left:96px;">6</div>
+        </div>
+        <div class="shot-cap"><b>审核工作台（reviewer）</b><span class="badge b-warn">已退回 · v2</span></div>
+        <p style="margin:0;font-size:10.5px;line-height:1.45;"><strong>⑥</strong> 独立顶部审核栏展示状态徽章、版本号与「退回草稿 / 保留已确认字段并重新分析」按钮，排版清晰无错位。</p>
+      </div>
+
+      <div class="shot-box">
+        <div class="shot-wrap">
+          <img src="assets/05_admin_overview.png" alt="管理后台态势总览截图" style="height:316px;" />
+          <div class="pin" style="top:96px;left:156px;">7</div>
+        </div>
+        <div class="shot-cap"><b>管理台 · 态势总览</b><span class="badge b-teal">真实运行时数据</span></div>
+        <p style="margin:0;font-size:10.5px;line-height:1.45;"><strong>⑦</strong> 实时汇总 12 部门、12 Trace、3 待审单、3 Skills、92% 引用命中率与各部门 Loop 渐进退出进度条。</p>
+      </div>
+
+      <div class="shot-box">
+        <div class="shot-wrap">
+          <img src="assets/07_admin_knowledge_assets.png" alt="管理后台知识资产截图" style="height:316px;" />
+          <div class="pin" style="top:194px;left:156px;">8</div>
+        </div>
+        <div class="shot-cap"><b>管理台 · 知识资产</b><span class="badge b-pass">8 步 Pipeline</span></div>
+        <p style="margin:0;font-size:10.5px;line-height:1.45;"><strong>⑧</strong> 真实上传 3 份芜湖公开政策原件，逐条显示 active 状态、切片数及 upload→parse→clean→chunk→index 链路。</p>
+      </div>
+    </div>
+
+    <div class="card tint" style="padding:8px 14px;">
+      <p style="margin:0;font-size:11px;"><strong>2026-12-14 浏览器端到端 10/10 断言实测（final_e2e_acceptance.json）：</strong>政策上传入库 ✓ ｜ 坐席创建与刷新读回 ✓ ｜ HTTP <span class="mono">Idempotency-Key</span> 幂等去重 ✓ ｜ 坐席确认 <span class="mono">403</span> 拦截 ✓ ｜ 审核退回与恢复草稿 ✓ ｜ 过期版本 <span class="mono">409</span> 拦截 ✓ ｜ 篡改原文 <span class="mono">400</span> 拦截 ✓ ｜ 终态确认 ✓。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>原图路径：04_reviewer_rework_rejected.png · 05_admin_overview.png · 07_admin_knowledge_assets.png</span>
+    <span>12 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 13: SEQUENCE DIAGRAM 4 - SKILL GOVERNANCE & BAD CASE ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">12 · 核心交互时序图 ④：反馈驱动 Skill 治理与极端天气 Bad Case 复盘</span>
+    <span class="page-num">13 / 14</span>
+  </div>
+  <h1 class="title">UML 时序图 ④ + 实跑 Trace：证明为何必须「先回放、再审批、能回滚」</h1>
+  <p class="subtitle">基于 8 份本地芜湖真实政策原件实跑 <span class="mono">skill_dept_cgzfj_emergency_seed</span>，并如实保留负向与中性实验结论。</p>
+
+  <div class="content">
+    <div class="card diagram">
+      <svg viewBox="0 0 1160 218" style="width:100%;height:208px;">
+        <defs>
+          <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d36"/>
+          </marker>
+          <marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a93b39"/>
+          </marker>
+        </defs>
+        <g font-size="10.5" font-weight="700" text-anchor="middle">
+          <rect x="16" y="6" width="136" height="30" rx="6" fill="#0f3d36"/><text x="84" y="25" fill="#fff">反馈 / BadCase</text>
+          <rect x="206" y="6" width="144" height="30" rx="6" fill="#0b7665"/><text x="278" y="25" fill="#fff">OfflineLearner</text>
+          <rect x="404" y="6" width="144" height="30" rx="6" fill="#245c8a"/><text x="476" y="25" fill="#fff">离线回放门禁</text>
+          <rect x="602" y="6" width="166" height="30" rx="6" fill="#b88428"/><text x="685" y="25" fill="#fff">StrategyGovernor</text>
+          <rect x="822" y="6" width="132" height="30" rx="6" fill="#8c6014"/><text x="888" y="25" fill="#fff">授权管理员</text>
+          <rect x="1002" y="6" width="144" height="30" rx="6" fill="#185b4e"/><text x="1074" y="25" fill="#fff">SkillExecutor</text>
+        </g>
+        <g stroke="#b8cdc6" stroke-width="1.2" stroke-dasharray="4 4">
+          <line x1="84" y1="36" x2="84" y2="212"/><line x1="278" y1="36" x2="278" y2="212"/>
+          <line x1="476" y1="36" x2="476" y2="212"/><line x1="685" y1="36" x2="685" y2="212"/>
+          <line x1="888" y1="36" x2="888" y2="212"/><line x1="1074" y1="36" x2="1074" y2="212"/>
+        </g>
+
+        <line x1="84" y1="56" x2="274" y2="56" stroke="#0f3d36" stroke-width="1.4" marker-end="url(#ga)"/>
+        <text x="179" y="51" text-anchor="middle" font-size="9.5">1. 已核验同部门漏检证据 (≥2)</text>
+        <line x1="278" y1="76" x2="472" y2="76" stroke="#0f3d36" stroke-width="1.4" marker-end="url(#ga)"/>
+        <text x="375" y="71" text-anchor="middle" font-size="9.5">2. 合成 status="pending" 候选 Skill</text>
+        <line x1="476" y1="96" x2="681" y2="96" stroke="#245c8a" stroke-width="1.4" marker-end="url(#ga)"/>
+        <text x="578" y="91" text-anchor="middle" font-size="9.5" fill="#245c8a">3. 离线回放通过 → replay.passed=true</text>
+
+        <!-- Reject guard -->
+        <rect x="610" y="106" width="330" height="26" rx="5" fill="#fdf0ef" stroke="#e4b5b3"/>
+        <text x="775" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="#a93b39">门禁拦截实测：无回放拒批 · 非人工(loop_engine)拒批</text>
+
+        <line x1="888" y1="150" x2="689" y2="150" stroke="#1d6f51" stroke-width="1.6" marker-end="url(#ga)"/>
+        <text x="788" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d6f51">4. approve(v2) 写不可变快照</text>
+        <line x1="685" y1="168" x2="1070" y2="168" stroke="#185b4e" stroke-width="1.5" marker-end="url(#ga)"/>
+        <text x="878" y="163" text-anchor="middle" font-size="9.5" fill="#185b4e">5. SHA256 稳定灰度分桶执行，按部门作用域隔离</text>
+
+        <rect x="610" y="176" width="530" height="32" rx="5" fill="#fdf6e6" stroke="#dfc17a"/>
+        <text x="875" y="189" text-anchor="middle" font-size="9" font-weight="700" fill="#8c6014">6. rollback() → 恢复 v1 为不可变 v3，废弃 v2（100% 复原基线查询与召回）</text>
+        <line x1="888" y1="200" x2="689" y2="200" stroke="#a93b39" stroke-width="1.5" marker-end="url(#gr)"/>
+      </svg>
+    </div>
+
+    <div class="grid-55-45" style="flex:1;min-height:0;">
+      <div class="card">
+        <h3>极端天气 Skill 实跑 Trace 对照 <span class="badge b-pass">可复现</span></h3>
+        <table>
+          <thead><tr><th>阶段</th><th>查询与窗口</th><th>有效证据</th><th>关键结果</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Before</strong> v1</td><td>原查询 × 1, TopK=5</td><td>5 条（应急核心 2 条）</td><td>命中《排水办法》第 27/8-9 条</td></tr>
+            <tr><td><strong>After</strong> v2</td><td>+预警避险排水, TopK=8</td><td>8 条（应急核心 2 条）</td><td>候选 +3 但核心数未增</td></tr>
+            <tr><td><strong>负例 / 越权</strong></td><td>居住证 / 跨部门 dept_gaj</td><td>触发率 0%</td><td>零误触、部门严格隔离</td></tr>
+            <tr><td><strong>Rollback</strong> v3</td><td>恢复原查询, TopK=5</td><td>5 条（ID 100% 一致）</td><td>v2 置 deprecated，精确回滚</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card warn">
+        <h3>AI PM 核心复盘：为什么保留负向结论？</h3>
+        <p><strong>三组实测相互印证：</strong>① 极端天气 Trace（候选 5→8 但核心应急条款仍 2 条）；② L2 时限 Skill 验证集召回退化（<strong>55% → 45%</strong>）；③ 中文慢特病最小学习实验（留出集四组均 3/3）。</p>
+        <p style="margin-bottom:0;"><strong>产品决策：</strong>单纯扩词与放大 Top-K 并不必然提升业务准确率，甚至可能稀释排序。这从反面证明了<strong>「绝不自动上线、强制回放审批与一键回滚」</strong>才是政务 AI 自进化系统的核心产品壁垒。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>复现脚本：scripts/generate_badcase_trace_evidence.py ｜ 原始 Trace：portfolio/05_evaluation/verified/extreme_weather_skill_trace.json</span>
+    <span>13 / 14</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 14: EVALUATION, ACCEPTANCE & ROADMAP ==================== -->
+<section class="slide">
+  <div class="topbar">
+    <span class="kicker">13 · 分层 AI 评测实测数据、2026-12-14 全量验收与 Roadmap</span>
+    <span class="page-num">14 / 14</span>
+  </div>
+  <h1 class="title">数据口径严守诚信红线：已复现、未复现与环境阻塞清晰分列</h1>
+  <p class="subtitle">全部离线评测 <span class="mono">model_api_calls = 0</span>；绝不将检索召回等同于答复准确率，绝不将历史未复现数字冒充本轮实测成绩。</p>
+
+  <div class="content">
+    <div class="grid4">
+      <div class="card tint">
+        <div class="metric-big">2,508 / 28,065</div>
+        <div class="metric-sub">芜湖公开政策文档 / 切片（33 份抽查文本守恒 100%）</div>
+      </div>
+      <div class="card tint">
+        <div class="metric-big">71.94% / 84.87%</div>
+        <div class="metric-sub">L1 7,442 题 BM25 Recall@5 / @10（MRR 0.536，P95 15.94ms）</div>
+      </div>
+      <div class="card tint">
+        <div class="metric-big">0% → 100%</div>
+        <div class="metric-sub">L2 冻结集 36 道模板风险题资格校验拦截率</div>
+      </div>
+      <div class="card warn">
+        <div class="metric-big">177 pass · 10/10</div>
+        <div class="metric-sub">2026-12-14 后端全量单测 + 三角色浏览器 E2E 全通过</div>
+      </div>
+    </div>
+
+    <div class="grid-55-45" style="flex:1;min-height:0;">
+      <div class="card">
+        <h3>L2 冻结测试集（360 题 × 4 版本）实测对照 <span class="badge b-warn">保留负向结果</span></h3>
+        <svg viewBox="0 0 600 182" style="width:100%;height:164px;">
+          <line x1="52" y1="150" x2="575" y2="150" stroke="#cddad5" stroke-width="1"/>
+          <line x1="52" y1="95" x2="575" y2="95" stroke="#e9f1ee" stroke-dasharray="3 3"/>
+          <line x1="52" y1="40" x2="575" y2="40" stroke="#e9f1ee" stroke-dasharray="3 3"/>
+          <text x="45" y="153" text-anchor="end" font-size="9.5" fill="#6b807a">0%</text>
+          <text x="45" y="98" text-anchor="end" font-size="9.5" fill="#6b807a">50%</text>
+          <text x="45" y="43" text-anchor="end" font-size="9.5" fill="#6b807a">100%</text>
+
+          <rect x="248" y="3" width="10" height="10" rx="2" fill="#0b7665"/><text x="263" y="12" font-size="10" fill="#223b34">文档 Recall@5 (n=324)</text>
+          <rect x="405" y="3" width="10" height="10" rx="2" fill="#b88428"/><text x="420" y="12" font-size="10" fill="#223b34">模板风险拦截率 (n=36)</text>
+
+          <rect x="82" y="102.6" width="38" height="47.4" rx="4" fill="#0b7665"/><text x="101" y="97" text-anchor="middle" font-size="10" font-weight="700" fill="#0f3d36">43.1%</text>
+          <rect x="125" y="149" width="38" height="1" fill="#b88428"/><text x="144" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#a93b39">0.0%</text>
+          <text x="122" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#223b34">V0 BM25</text>
+
+          <rect x="208" y="113.7" width="38" height="36.3" rx="4" fill="#0b7665"/><text x="227" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#0f3d36">33.0%</text>
+          <rect x="251" y="40" width="38" height="110" rx="4" fill="#b88428"/><text x="270" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#8c6014">100%</text>
+          <text x="248" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#223b34">V1 RRF+校验</text>
+
+          <rect x="334" y="115.0" width="38" height="35.0" rx="4" fill="#0b7665"/><text x="353" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#0f3d36">31.8%</text>
+          <rect x="377" y="40" width="38" height="110" rx="4" fill="#b88428"/><text x="396" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#8c6014">100%</text>
+          <text x="374" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#223b34">V2 +材料Skill</text>
+
+          <rect x="460" y="115.5" width="38" height="34.5" rx="4" fill="#0b7665"/><text x="479" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#0f3d36">31.3%</text>
+          <rect x="503" y="40" width="38" height="110" rx="4" fill="#b88428"/><text x="522" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#8c6014">100%</text>
+          <text x="500" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#223b34">V3 +时限Skill</text>
+        </svg>
+        <p style="margin:2px 0 0;font-size:10.5px;color:var(--muted);"><strong>诊断：</strong>哈希向量稀释词法排序致 Recall 下降（需真实语义 Embedding 替代）；但资格校验把模板风险拦截拉满至 100%。L3 18 题离线降级引用与转人工均 100%，答案词覆盖 16.67%。</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div class="card danger" style="padding:9px 12px;">
+          <h3>未复现历史声明 &amp; 当前阻塞（严禁夸大）</h3>
+          <ul>
+            <li><strong>历史简历未复现：</strong>82.6%→93.1%、96.1%、94.2%、97.3%、3.6s 均缺同批原始报告，不作实测声明。</li>
+            <li><strong>环境与预算阻塞：</strong>本地无运行中 MongoDB 实例（持久性未测）；DeepSeek/Relay 为占位密钥，未执行付费 <span class="mono">--gate-mode full</span>。</li>
+          </ul>
+        </div>
+        <div class="card tint" style="padding:9px 12px;">
+          <h3>三阶段产品演进 Roadmap</h3>
+          <ul>
+            <li><strong>Phase A：</strong>接入授权 LLM + 语义 Embedding + Reranker 跑通完整门禁。</li>
+            <li><strong>Phase B：</strong>建 150 道双人盲评人工金标，落地 Mongo + Milvus 持久化验收。</li>
+            <li><strong>Phase C：</strong>补齐管理员 BadCase 审核与 Skill 合成可视化台，开展灰度监控。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>完整文档：12345_AI_PM_Portfolio_V2.0.md · PORTFOLIO_EVIDENCE_APPENDIX.md · evaluation_manifest.json</span>
+    <span>14 / 14</span>
+  </div>
+</section>
+
+</body>
+</html>

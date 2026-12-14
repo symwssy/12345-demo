@@ -121,13 +121,13 @@
       <p class="actions"><a class="primary" href="workbench/">打开原工作台 ↗</a></p>
     </section>
     <section id="portfolio" class="page" hidden>
-      <p class="eyebrow">PRODUCT PORTFOLIO</p><h1>作品集与个人贡献</h1>
-      <p class="lead">个人独立项目，围绕 12345 热线中诉求受理、政策核实、转派和人工审核的协作问题展开。</p>
-      <div class="actions"><a class="primary" href="PORTFOLIO.pdf">阅读作品集 PDF ↗</a><a class="secondary" href="https://github.com/symwssy/12345-demo">GitHub 展示仓库 ↗</a></div>
-      <div class="block decisions"><h2>产品设计取舍</h2>
-        <article><h3>以工单为中心组织界面</h3><p>坐席需要让审核员接手，因而将原诉求、结构化字段、路由建议和答复集中呈现。</p></article>
-        <article><h3>把确认权交给审核员</h3><p>系统给出候选部门和草稿。审核员核验后确认，也能将信息不足的草稿退回。</p></article>
-        <article><h3>用留出集约束策略发布</h3><p>用召回、无关切片和延迟看检索取舍，保留负例检验误触发，并通过版本审批与回滚控制变更。</p></article>
+      <p class="eyebrow">PRODUCT PORTFOLIO · V2.0</p><h1>作品集与完整 PRD（14 页图谱完备版）</h1>
+      <p class="lead">个人独立项目，围绕 12345 热线诉求受理、政策核实、转派与人工审核协作展开。V2.0 文档完整补齐四层系统架构图、四泳道需求流程图、四套标准 UML 交互时序图、源码核实状态机与 ER 数据模型、实机界面标注及 Bad Case 复盘。</p>
+      <div class="actions"><a class="primary" href="PORTFOLIO.pdf">阅读作品集 PDF（14 页）↗</a><a class="secondary" href="portfolio/index.html">在线浏览图谱网页版 ↗</a><a class="secondary" href="https://github.com/symwssy/12345-demo/blob/main/PORTFOLIO.md">查看 Markdown（含 Mermaid）↗</a></div>
+      <div class="block decisions"><h2>V2.0 文档核心图谱与产品设计取舍</h2>
+        <article><h3>四套 UML 交互时序图与泳道图</h3><p>完整呈现智能立单与规则降级、审核退回与 CAS 并发返工（403/409/400）、可信 RAG 资格校验与一键转单、反馈驱动 Skill 回放审批与回滚链路。</p></article>
+        <article><h3>以工单为中心，把确认权交给审核员</h3><p>同一工作台对照不可变原文、结构化草稿、缺项提示与政策切片；源码三态严格状态机与人工确认字段保护守住政务安全底线。</p></article>
+        <article><h3>留出集约束演进，严守实测口径</h3><p>保留 L2 冻结集负向结果与极端天气 Skill 实跑 Trace，明确区分已复现离线评测、待验证假设与历史未复现声明。</p></article>
       </div>
     </section>
   </main>
